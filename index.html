@@ -450,12 +450,16 @@
           <!-- 操作按钮与社交链接 -->
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a id="hero-btn-primary" href="#projects" class="md-btn md-btn-filled md-state">
-              <span class="material-symbols-outlined">apps</span>
-              <span id="hero-btn-primary-text">查看项目</span>
+              <span class="material-symbols-outlined"></span>
+              <span id="hero-btn-primary-text"></span>
             </a>
             <a id="hero-btn-secondary" href="#contact" class="md-btn md-btn-outlined md-state">
-              <span class="material-symbols-outlined">mail</span>
-              <span id="hero-btn-secondary-text">联系我</span>
+              <span class="material-symbols-outlined"></span>
+              <span id="hero-btn-secondary-text"></span>
+            </a>
+            <a id="hero-btn-tertiary" href="#contact" class="md-btn md-btn-outlined md-state">
+              <span class="material-symbols-outlined"></span>
+              <span id="hero-btn-tertiary-text"></span>
             </a>
           </div>
 
@@ -683,14 +687,15 @@
       // 首屏按钮
       heroButtons: {
         primary: { label: '查看项目', href: '#projects', icon: 'apps' },
-        secondary: { label: '联系我', href: '#contact', icon: 'mail' }
+        secondary: { label: '工作室', href: 'https://fuseleaf.org', icon: 'group' },
+        tertiary: { label: '联系我', href: '#contact', icon: 'mail' }
       },
 
       // 社交链接（icon 支持 Material Symbols 名称）
       socialLinks: [
         { label: 'GitHub', url: 'https://github.com/KSSJW', icon: 'code' },
         { label: '邮箱', url: 'mailto:contact@fuseleaf.org', icon: 'mail' },
-        { label: '博客（暂无）', url: 'https://github.com/KSSJW', icon: 'article' },
+        { label: '博客（暂无）', url: '#', icon: 'article' },
         { label: 'RSS / 动态（暂无）', url: '#', icon: 'rss_feed' }
       ],
 
@@ -958,12 +963,19 @@
       const btnPrimary = document.getElementById('hero-btn-primary');
       btnPrimary.href = sanitizeUrl(SITE_CONFIG.heroButtons.primary.href) || '#projects';
       document.getElementById('hero-btn-primary-text').textContent = SITE_CONFIG.heroButtons.primary.label;
-      btnPrimary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.primary.icon || 'apps';
+      btnPrimary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.primary.icon || '1';
 
       const btnSecondary = document.getElementById('hero-btn-secondary');
       btnSecondary.href = sanitizeUrl(SITE_CONFIG.heroButtons.secondary.href) || '#contact';
       document.getElementById('hero-btn-secondary-text').textContent = SITE_CONFIG.heroButtons.secondary.label;
-      btnSecondary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.secondary.icon || 'mail';
+      btnSecondary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.secondary.icon || '2';
+      btnSecondary.target = '_blank';
+      btnSecondary.rel = 'noopener noreferrer';
+
+      const btnTertiary = document.getElementById('hero-btn-tertiary');
+      btnTertiary.href = sanitizeUrl(SITE_CONFIG.heroButtons.secondary.href) || '#contact';
+      document.getElementById('hero-btn-tertiary-text').textContent = SITE_CONFIG.heroButtons.tertiary.label;
+      btnTertiary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.tertiary.icon || '3';
 
       // 社交链接（Hero 栏 & Contact 栏）
       const heroSocials = document.getElementById('hero-socials');
