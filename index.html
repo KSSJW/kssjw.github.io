@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSSJW Home</title>
+  <meta name="description" content="KSSJW Home">
+
+  <!-- Google Fonts: Roboto, Noto Sans SC & Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       Material Design 3 Baseline 色彩系统 (CSS Custom Properties)
+       ===================================================================== */
+    :root {
+      /* 品牌色 / Primary */
+      --md-sys-color-primary: #6750A4;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #EADDFF;
+      --md-sys-color-on-primary-container: #21005D;
+
+      /* 次要色 / Secondary */
+      --md-sys-color-secondary: #625B71;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #E8DEF8;
+      --md-sys-color-on-secondary-container: #1D192B;
+
+      /* 第三色 / Tertiary */
+      --md-sys-color-tertiary: #7D5260;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #FFD8E4;
+      --md-sys-color-on-tertiary-container: #31111D;
+
+      /* 表面色 / Surface (色调层级) */
+      --md-sys-color-surface: #FEF7FF;
+      --md-sys-color-surface-dim: #DED8E1;
+      --md-sys-color-surface-bright: #FEF7FF;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #F7F2FA;
+      --md-sys-color-surface-container: #F3EDF7;
+      --md-sys-color-surface-container-high: #ECE6F0;
+      --md-sys-color-surface-container-highest: #E6E0E9;
+      --md-sys-color-on-surface: #1D1B20;
+      --md-sys-color-on-surface-variant: #49454F;
+
+      /* 描边与反色 / Outline & Inverse */
+      --md-sys-color-outline: #79747E;
+      --md-sys-color-outline-variant: #CAC4D0;
+      --md-sys-color-inverse-surface: #322F35;
+      --md-sys-color-inverse-on-surface: #F5EFF7;
+      --md-sys-color-inverse-primary: #D0BCFF;
+
+      /* MD3 标准 7 级圆角比例 */
+      --md-sys-shape-corner-none: 0px;
+      --md-sys-shape-corner-xs: 4px;
+      --md-sys-shape-corner-sm: 8px;
+      --md-sys-shape-corner-md: 12px;
+      --md-sys-shape-corner-lg: 16px;
+      --md-sys-shape-corner-xl: 28px;
+      --md-sys-shape-corner-full: 9999px;
+
+      /* MD3 标准缓动曲线与过渡时长 */
+      --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+      --md-sys-motion-duration-short: 200ms;
+      --md-sys-motion-duration-medium: 280ms;
+
+      /* 排版字体 */
+      --md-ref-typeface-plain: 'Roboto', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+
+    /* 深色模式 / Dark Theme */
+    [data-theme="dark"] {
+      --md-sys-color-primary: #D0BCFF;
+      --md-sys-color-on-primary: #381E72;
+      --md-sys-color-primary-container: #4F378B;
+      --md-sys-color-on-primary-container: #EADDFF;
+
+      --md-sys-color-secondary: #CCC2DC;
+      --md-sys-color-on-secondary: #332D41;
+      --md-sys-color-secondary-container: #4A4458;
+      --md-sys-color-on-secondary-container: #E8DEF8;
+
+      --md-sys-color-tertiary: #EFB8C8;
+      --md-sys-color-on-tertiary: #492532;
+      --md-sys-color-tertiary-container: #633B48;
+      --md-sys-color-on-tertiary-container: #FFD8E4;
+
+      --md-sys-color-surface: #141218;
+      --md-sys-color-surface-dim: #141218;
+      --md-sys-color-surface-bright: #3B383E;
+      --md-sys-color-surface-container-lowest: #0F0D13;
+      --md-sys-color-surface-container-low: #1D1B20;
+      --md-sys-color-surface-container: #211F26;
+      --md-sys-color-surface-container-high: #2B2930;
+      --md-sys-color-surface-container-highest: #36343B;
+      --md-sys-color-on-surface: #E6E0E9;
+      --md-sys-color-on-surface-variant: #CAC4D0;
+
+      --md-sys-color-outline: #938F99;
+      --md-sys-color-outline-variant: #49454F;
+      --md-sys-color-inverse-surface: #E6E0E9;
+      --md-sys-color-inverse-on-surface: #322F35;
+      --md-sys-color-inverse-primary: #6750A4;
+    }
+
+    /* =====================================================================
+       基础样式与 MD3 状态层 (State Layer)
+       ===================================================================== */
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--md-ref-typeface-plain);
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    body {
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      min-height: 100vh;
+      transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                  color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+    }
+
+    /* Material Symbols 统一样式 */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+      user-select: none;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* 键盘无障碍焦点环 */
+    :focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+    }
+
+    /* MD3 标准状态层容器 (悬停 8% / 按下 12% 叠加) */
+    .md-state {
+      position: relative;
+      overflow: hidden;
+      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+    .md-state::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: currentColor;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+    .md-state:hover::after { opacity: 0.08; }
+    .md-state:active::after { opacity: 0.12; }
+
+    /* MD3 顶部应用栏 (Top App Bar) */
+    .md-top-app-bar {
+      background-color: var(--md-sys-color-surface);
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                  border-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+    }
+    .md-top-app-bar.scrolled {
+      background-color: var(--md-sys-color-surface-container);
+      border-bottom-color: var(--md-sys-color-outline-variant);
+    }
+
+    /* 桌面端导航链接与激活胶囊 */
+    .md-nav-link {
+      color: var(--md-sys-color-on-surface-variant);
+      border-radius: var(--md-sys-shape-corner-full);
+      height: 36px;
+      padding: 0 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .md-nav-link.active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    /* 移动端底部导航栏 (Bottom Navigation Bar, 80px) */
+    .md-bottom-nav {
+      background-color: var(--md-sys-color-surface-container);
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      height: 80px;
+    }
+    .md-bottom-nav-item {
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex: 1;
+      height: 100%;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .md-bottom-nav-pill {
+      width: 64px;
+      height: 32px;
+      border-radius: var(--md-sys-shape-corner-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+    .md-bottom-nav-item.active {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 700;
+    }
+    .md-bottom-nav-item.active .md-bottom-nav-pill {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .md-bottom-nav-item.active .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* MD3 按钮 (40px 标准高度, full 圆角) */
+    .md-btn {
+      height: 40px;
+      border-radius: var(--md-sys-shape-corner-full);
+      padding: 0 24px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .md-btn-filled {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+    .md-btn-tonal {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .md-btn-outlined {
+      background-color: transparent;
+      color: var(--md-sys-color-primary);
+      border: 1px solid var(--md-sys-color-outline);
+    }
+    .md-btn-text {
+      background-color: transparent;
+      color: var(--md-sys-color-primary);
+      padding: 0 12px;
+    }
+    .md-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--md-sys-shape-corner-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+    }
+
+    /* MD3 卡片 */
+    .md-card-tonal {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-corner-lg);
+      color: var(--md-sys-color-on-surface);
+    }
+    .md-card-filled {
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-corner-lg);
+      color: var(--md-sys-color-on-surface);
+    }
+    .md-card-outlined {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-corner-md);
+      color: var(--md-sys-color-on-surface);
+      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+    .md-card-outlined-lg {
+      border-radius: var(--md-sys-shape-corner-lg);
+    }
+    .md-card-interactive:hover {
+      border-color: var(--md-sys-color-outline);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* MD3 Assist / Filter Chips (32px 高度, 8px 圆角) */
+    .md-chip {
+      height: 32px;
+      border-radius: var(--md-sys-shape-corner-sm);
+      padding: 0 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface-variant);
+      background-color: transparent;
+      white-space: nowrap;
+    }
+    .md-filter-chip {
+      cursor: pointer;
+    }
+    .md-filter-chip.selected {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
+    }
+
+    /* MD3 分割线 */
+    .md-divider {
+      border-color: var(--md-sys-color-outline-variant);
+    }
+
+    /* MD3 Basic Dialog (28px 圆角) */
+    .md-dialog-scrim {
+      background-color: rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  visibility var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+    .md-dialog-scrim.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .md-dialog-surface {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--md-sys-shape-corner-xl);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+      transform: translateY(12px) scale(0.98);
+      opacity: 0;
+      transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                  opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+    .md-dialog-scrim.open .md-dialog-surface {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* MD3 Snackbar (4px 圆角, inverse-surface) */
+    .md-snackbar {
+      background-color: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      border-radius: var(--md-sys-shape-corner-xs);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                  visibility var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    }
+    .md-snackbar.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* 尊重用户的减弱动态效果设置 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-0">
+
+  <!-- =====================================================================
+       顶部应用栏 (Top App Bar · 64px)
+       ===================================================================== -->
+  <header id="top-app-bar" class="md-top-app-bar sticky top-0 z-30 h-16 w-full">
+    <div class="mx-auto flex h-full max-w-[1040px] items-center justify-between px-4 sm:px-6">
+      <!-- 左侧品牌/姓名 -->
+      <a href="#home" class="md-state flex items-center gap-2.5 rounded-full px-2 py-1.5 text-[18px] font-medium tracking-tight" style="color: var(--md-sys-color-on-surface);">
+        <span id="nav-brand-dot" class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">N</span>
+        <span id="nav-brand-name"></span>
+      </a>
+
+      <!-- 右侧导航与深浅色切换 -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="主导航" class="hidden md:flex items-center gap-1 mr-2">
+          <a href="#home" data-nav="home" class="md-nav-link md-state active">首页</a>
+          <a href="#about" data-nav="about" class="md-nav-link md-state">关于</a>
+          <a href="#projects" data-nav="projects" class="md-nav-link md-state">项目</a>
+          <a href="#timeline" data-nav="timeline" class="md-nav-link md-state">经历</a>
+          <a href="#contact" data-nav="contact" class="md-nav-link md-state">联系</a>
+        </nav>
+
+        <button id="theme-toggle" type="button" class="md-icon-btn md-state" aria-label="切换浅色或深色模式" title="切换深浅色主题">
+          <span id="theme-toggle-icon" class="material-symbols-outlined">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       主体内容容器 (最大宽度 1040px，保持克制留白)
+       ===================================================================== -->
+  <main class="mx-auto max-w-[1040px] px-4 sm:px-6">
+
+    <!-- 1. Hero 首屏 -->
+    <section id="home" class="scroll-mt-20 py-14 sm:py-20 md:py-24">
+      <div class="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-10">
+        <!-- 头像容器 (avatarUrl 为空时自动显示首字母圆形徽标) -->
+        <div id="hero-avatar" class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full text-4xl font-medium sm:h-28 sm:w-28"
+             style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 id="hero-name" class="text-3xl font-medium tracking-tight sm:text-4xl" style="color: var(--md-sys-color-on-surface);"></h1>
+            <span id="hero-handle" class="text-sm font-normal" style="color: var(--md-sys-color-on-surface-variant);"></span>
+          </div>
+
+          <p id="hero-role" class="mt-2 text-lg font-normal" style="color: var(--md-sys-color-primary);"></p>
+
+          <p id="hero-bio" class="mt-4 max-w-2xl text-base leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);"></p>
+
+          <!-- 操作按钮与社交链接 -->
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a id="hero-btn-primary" href="#projects" class="md-btn md-btn-filled md-state">
+              <span class="material-symbols-outlined">apps</span>
+              <span id="hero-btn-primary-text">查看项目</span>
+            </a>
+            <a id="hero-btn-secondary" href="#contact" class="md-btn md-btn-outlined md-state">
+              <span class="material-symbols-outlined">mail</span>
+              <span id="hero-btn-secondary-text">联系我</span>
+            </a>
+          </div>
+
+          <div id="hero-socials" class="mt-5 flex flex-wrap items-center gap-1" aria-label="社交链接">
+            <!-- 由 SITE_CONFIG.socialLinks 动态渲染 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="md-divider border-t">
+
+    <!-- 2. 关于 (About) -->
+    <section id="about" class="scroll-mt-20 py-14 sm:py-16">
+      <div class="mb-6 flex items-center gap-2.5">
+        <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">person</span>
+        <h2 id="about-heading" class="text-2xl font-medium tracking-tight">关于我</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
+        <!-- 左侧：Filled Tonal Card 简介段落 -->
+        <div class="md-card-tonal p-6 sm:p-7 md:col-span-7">
+          <div id="about-paragraphs" class="space-y-4 text-[15px] leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">
+            <!-- 由 SITE_CONFIG.about.paragraphs 动态渲染 -->
+          </div>
+        </div>
+
+        <!-- 右侧：Outlined Card 结构化信息列表 -->
+        <div class="md-card-outlined md-card-outlined-lg overflow-hidden md:col-span-5">
+          <ul id="about-info-list" class="divide-y" style="border-color: var(--md-sys-color-outline-variant);">
+            <!-- 由 SITE_CONFIG.about.infoItems 动态渲染 -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 技能与工具 (Skills) -->
+    <section id="skills" class="scroll-mt-20 pb-14 sm:pb-16">
+      <div class="mb-6 flex items-center gap-2.5">
+        <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">code</span>
+        <h2 class="text-2xl font-medium tracking-tight">技能与工具</h2>
+      </div>
+
+      <div id="skills-container" class="md-card-tonal space-y-6 p-6 sm:p-7">
+        <!-- 由 SITE_CONFIG.skills 动态渲染 -->
+      </div>
+    </section>
+
+    <hr class="md-divider border-t">
+
+    <!-- 4. 项目展示 (Projects) -->
+    <section id="projects" class="scroll-mt-20 py-14 sm:py-16">
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">folder_open</span>
+          <h2 class="text-2xl font-medium tracking-tight">项目</h2>
+        </div>
+
+        <!-- 分类 Filter Chips（根据 projects[].category 自动生成） -->
+        <div id="project-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="按分类筛选项目">
+          <!-- 动态渲染 -->
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- 由 SITE_CONFIG.projects 动态渲染 -->
+      </div>
+    </section>
+
+    <hr class="md-divider border-t">
+
+    <!-- 5. 经历与动态 (Timeline) -->
+    <section id="timeline" class="scroll-mt-20 py-14 sm:py-16">
+      <div class="mb-6 flex items-center gap-2.5">
+        <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">history</span>
+        <h2 class="text-2xl font-medium tracking-tight">经历与动态</h2>
+      </div>
+
+      <div class="md-card-outlined md-card-outlined-lg overflow-hidden">
+        <ol id="timeline-list" class="divide-y" style="border-color: var(--md-sys-color-outline-variant);">
+          <!-- 由 SITE_CONFIG.timeline 动态渲染 -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. 联系 (Contact) -->
+    <section id="contact" class="scroll-mt-20 pb-16">
+      <div class="md-card-filled p-6 sm:p-8">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">alternate_email</span>
+          <h2 id="contact-heading" class="text-2xl font-medium tracking-tight">联系</h2>
+        </div>
+
+        <p id="contact-desc" class="mt-3 max-w-2xl text-[15px] leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);"></p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <div class="inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium"
+               style="border-color: var(--md-sys-color-outline-variant); background-color: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface);">
+            <span class="material-symbols-outlined text-[18px]" style="color: var(--md-sys-color-on-surface-variant);">mail</span>
+            <span id="contact-email-text"></span>
+          </div>
+          <button id="copy-email-btn" type="button" class="md-btn md-btn-tonal md-state">
+            <span class="material-symbols-outlined">content_copy</span>
+            <span>复制邮箱</span>
+          </button>
+        </div>
+
+        <div id="contact-social-buttons" class="mt-5 flex flex-wrap items-center gap-2.5">
+          <!-- 由 SITE_CONFIG.socialLinks 动态渲染 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       页脚 (Footer)
+       ===================================================================== -->
+  <footer class="mx-auto max-w-[1040px] px-4 pb-8 sm:px-6">
+    <hr class="md-divider border-t">
+    <div class="flex flex-col items-start justify-between gap-3 py-6 text-xs sm:flex-row sm:items-center" style="color: var(--md-sys-color-on-surface-variant);">
+      <div class="space-y-1">
+        <p id="footer-copyright"></p>
+        <p id="footer-extra-note" class="hidden"></p>
+      </div>
+      <a href="#home" class="md-state inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium" style="color: var(--md-sys-color-primary);">
+        <span>回到顶部</span>
+        <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       移动端底部导航栏 (Bottom Navigation Bar · < 768px)
+       ===================================================================== -->
+  <nav aria-label="移动端导航" class="md-bottom-nav fixed bottom-0 left-0 right-0 z-30 flex md:hidden">
+    <a href="#home" data-nav="home" class="md-bottom-nav-item active">
+      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">home</span></span>
+      <span>首页</span>
+    </a>
+    <a href="#about" data-nav="about" class="md-bottom-nav-item">
+      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">person</span></span>
+      <span>关于</span>
+    </a>
+    <a href="#projects" data-nav="projects" class="md-bottom-nav-item">
+      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">folder_open</span></span>
+      <span>项目</span>
+    </a>
+    <a href="#timeline" data-nav="timeline" class="md-bottom-nav-item">
+      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">history</span></span>
+      <span>经历</span>
+    </a>
+    <a href="#contact" data-nav="contact" class="md-bottom-nav-item">
+      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">mail</span></span>
+      <span>联系</span>
+    </a>
+  </nav>
+
+  <!-- =====================================================================
+       项目详情弹窗 (MD3 Basic Dialog · 28px 圆角)
+       ===================================================================== -->
+  <div id="project-dialog" class="md-dialog-scrim fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <div class="md-dialog-surface w-full max-w-lg max-h-[88vh] overflow-y-auto p-6">
+      <div id="dialog-media" class="mb-5 aspect-video w-full overflow-hidden rounded-xl" style="background-color: var(--md-sys-color-surface-container-highest);"></div>
+
+      <div class="mb-2 flex items-center gap-2">
+        <span id="dialog-category" class="md-chip" style="height: 26px; font-size: 0.75rem;"></span>
+      </div>
+
+      <h3 id="dialog-title" class="text-2xl font-medium" style="color: var(--md-sys-color-on-surface);"></h3>
+      <p id="dialog-detail" class="mt-3 text-[15px] leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);"></p>
+
+      <div id="dialog-tags" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-2">
+        <a id="dialog-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="md-btn md-btn-tonal md-state hidden">
+          <span class="material-symbols-outlined">open_in_new</span>
+          <span>访问</span>
+        </a>
+        <a id="dialog-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="md-btn md-btn-text md-state hidden">
+          <span class="material-symbols-outlined">code</span>
+          <span>源码</span>
+        </a>
+        <button id="dialog-close-btn" type="button" class="md-btn md-btn-text md-state">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       底部轻提示 (MD3 Snackbar · 4px 圆角)
+       ===================================================================== -->
+  <div id="snackbar" role="status" aria-live="polite"
+       class="md-snackbar fixed bottom-24 left-1/2 z-50 flex min-w-[240px] max-w-[90vw] items-center justify-between gap-4 px-4 py-3 text-sm md:bottom-6">
+    <span id="snackbar-text"></span>
+  </div>
+
+  <!-- =====================================================================
+       配置数据与渲染脚本
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       ====== 在这里填写你的个人内容 ======
+       修改下方 SITE_CONFIG 对象里的字段即可，无需改动 HTML 结构或 CSS。
+       ===================================================================== */
+    const SITE_CONFIG = {
+      // 1网页元信息
+      meta: {
+        pageTitle: 'KSSJW | 个人网站',
+        description: '简洁、克制的标准 Material Design 3 个人网站。'
+      },
+
+      // 个人基础资料
+      profile: {
+        name: '快乐凤爪王',
+        initials: 'K', // 当 avatarUrl 为空时显示在头像圆形内
+        handle: '@KSSJW',
+        role: '一位普通开发者',
+        bio: '一段简洁的自我介绍。',
+        // 留空 "" 会自动显示首字母圆形徽标；填写图片相对路径（如 ./avatar.png）或静态直链则显示头像图片
+        avatarUrl: 'https://avatars.githubusercontent.com/u/165921128?s=128',
+        location: '中国，广西',
+        status: '学习中',
+        email: 'contact@fuseleaf.org'
+      },
+
+      // 首屏按钮
+      heroButtons: {
+        primary: { label: '查看项目', href: '#projects', icon: 'apps' },
+        secondary: { label: '联系我', href: '#contact', icon: 'mail' }
+      },
+
+      // 社交链接（icon 支持 Material Symbols 名称）
+      socialLinks: [
+        { label: 'GitHub', url: 'https://github.com/KSSJW', icon: 'code' },
+        { label: '邮箱', url: 'mailto:contact@fuseleaf.org', icon: 'mail' },
+        { label: '博客', url: 'https://example.com', icon: 'article' },
+        { label: 'RSS / 动态', url: '#', icon: 'rss_feed' }
+      ],
+
+      // 关于板块
+      about: {
+        heading: '关于我',
+        paragraphs: [
+          '第一段介绍。',
+          '第二段介绍。'
+        ],
+        infoItems: [
+          { label: '所在地', value: '中国，广西', icon: 'location_on' },
+          { label: '当前方向', value: '喝水，吃饭，睡大觉', icon: 'explore' },
+          { label: '常用环境', value: 'Linux, VSCodium', icon: 'terminal' },
+          { label: '目前状态', value: '学习中', icon: 'schedule' }
+        ]
+      },
+
+      // 技能与工具（可自由增删分组和条目）
+      skills: [
+        {
+          category: '编程语言',
+          items: ['示例技能 A', '示例技能 B', '示例技能 C']
+        },
+        {
+          category: '框架与工具',
+          items: ['示例工具 A', '示例工具 B', '示例工具 C', 'Git / GitHub']
+        },
+        {
+          category: '其他技能',
+          items: ['文档编写', '界面排版', '静态资源管理']
+        }
+      ],
+
+      // 项目列表
+      // 提示：上方的分类筛选按钮（Filter Chips）会根据下面每个项目的 `category` 自动去重生成，无需手动维护。
+      // image 留空 "" 时会显示柔和的 tonal 占位横幅与图标；填写 16:9 图片路径或 URL 后会自动展示图片。
+      projects: [
+        {
+          title: '示例项目一',
+          category: '应用',
+          summary: '一句话概括.',
+          detail: '更完整的项目介绍。',
+          image: '',
+          icon: 'widgets',
+          tags: ['标签 A', '标签 B'],
+          repoUrl: 'https://github.com/your-username/project-1',
+          demoUrl: 'https://example.com'
+        },
+        {
+          title: '示例项目二',
+          category: '开源',
+          summary: '简短介绍。',
+          detail: '更多背景信息。',
+          image: '',
+          icon: 'code',
+          tags: ['开源', '工具'],
+          repoUrl: 'https://github.com/your-username/project-2',
+          demoUrl: ''
+        }
+      ],
+
+      // 经历 / 动态 / 里程碑
+      timeline: [
+        {
+          period: '6202 — 至今',
+          title: '当前阶段或主要项目',
+          subtitle: '角色 / 组织名称',
+          description: '用一两句话记录当前正在推进的目标、项目或学习主题。'
+        },
+        {
+          period: '1900',
+          title: '里程碑事件或作品发布',
+          subtitle: '地点 / 平台名称',
+          description: '记录一次值得留念的发布、开源贡献、获奖或重要转折。'
+        }
+      ],
+
+      // 联系板块
+      contact: {
+        heading: '联系',
+        description: '一段简短的联系提示。'
+      },
+
+      // 页脚（extraNote 留空 "" 时自动隐藏）
+      footer: {
+        copyright: '© 2026 KSSJW',
+        extraNote: '暂时没想好许可协议、版权或第三方资源归属说明。'
+      }
+    };
+    /* ====== 配置区结束，以下为渲染与交互逻辑，一般无需修改 ====== */
+
+    (() => {
+      // 安全校验 URL，仅允许常见安全协议与站内相对路径
+      function sanitizeUrl(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        const trimmed = raw.trim();
+        if (!trimmed) return '';
+        if (trimmed.startsWith('#') || trimmed.startsWith('./') || trimmed.startsWith('/')) {
+          return trimmed;
+        }
+        try {
+          const parsed = new URL(trimmed, window.location.href);
+          if (['http:', 'https:', 'mailto:'].includes(parsed.protocol)) {
+            return trimmed;
+          }
+        } catch (e) {
+          return '';
+        }
+        return '';
+      }
+
+      // 创建元素辅助函数（统一使用 textContent，避免注入风险）
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      // 创建图标（支持 GitHub 矢量图标与 Material Symbols）
+      function createIcon(iconName, extraClass = '') {
+        if (iconName === 'github') {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'currentColor');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.className = `h-[18px] w-[18px] shrink-0 ${extraClass}`;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z');
+          svg.appendChild(path);
+          return svg;
+        }
+        return el('span', `material-symbols-outlined ${extraClass}`, iconName || 'link');
+      }
+
+      // 构建项目媒体区域（有图片 URL 时渲染 <img>，否则渲染 calm tonal 占位横幅）
+      function buildProjectMedia(project, isDialog = false) {
+        const wrapper = el('div', isDialog
+          ? 'w-full h-full flex items-center justify-center overflow-hidden'
+          : 'aspect-video w-full flex items-center justify-center overflow-hidden border-b');
+        if (!isDialog) {
+          wrapper.style.borderColor = 'var(--md-sys-color-outline-variant)';
+          wrapper.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+        }
+        const safeImg = sanitizeUrl(project.image);
+        if (safeImg) {
+          const img = document.createElement('img');
+          img.src = safeImg;
+          img.alt = project.title || '项目预览图';
+          img.className = 'h-full w-full object-cover';
+          img.onerror = () => {
+            wrapper.textContent = '';
+            const fallbackIcon = el('span', 'material-symbols-outlined', project.icon || 'image');
+            fallbackIcon.style.fontSize = '40px';
+            fallbackIcon.style.color = 'var(--md-sys-color-on-surface-variant)';
+            wrapper.appendChild(fallbackIcon);
+          };
+          wrapper.appendChild(img);
+        } else {
+          const icon = el('span', 'material-symbols-outlined', project.icon || 'widgets');
+          icon.style.fontSize = isDialog ? '48px' : '40px';
+          icon.style.color = 'var(--md-sys-color-on-surface-variant)';
+          icon.style.opacity = '0.75';
+          wrapper.appendChild(icon);
+        }
+        return wrapper;
+      }
+
+      // ---------------------------------------------------------
+      // 1. 浅深色主题切换（记忆在 localStorage，默认跟随系统）
+      // ---------------------------------------------------------
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggleIcon = document.getElementById('theme-toggle-icon');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        htmlEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeToggleBtn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+      }
+
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem('md3-template-theme'); } catch (e) {}
+      const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(storedTheme || (systemDark ? 'dark' : 'light'));
+
+      themeToggleBtn.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('md3-template-theme', next); } catch (e) {}
+      });
+
+      // ---------------------------------------------------------
+      // 2. Snackbar 轻提示与兼容 iFrame 的复制函数
+      // ---------------------------------------------------------
+      const snackbar = document.getElementById('snackbar');
+      const snackbarText = document.getElementById('snackbar-text');
+      let snackbarTimer = null;
+
+      function showSnackbar(message) {
+        snackbarText.textContent = message;
+        snackbar.classList.add('show');
+        clearTimeout(snackbarTimer);
+        snackbarTimer = setTimeout(() => {
+          snackbar.classList.remove('show');
+        }, 2800);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showSnackbar(successMsg);
+          } else {
+            showSnackbar('复制失败，请手动复制：' + text);
+          }
+        } catch (err) {
+          showSnackbar('复制失败，请手动复制：' + text);
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 3. 渲染页面内容（全部读取自 SITE_CONFIG）
+      // ---------------------------------------------------------
+      document.title = SITE_CONFIG.meta.pageTitle || '个人网站';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && SITE_CONFIG.meta.description) {
+        metaDesc.setAttribute('content', SITE_CONFIG.meta.description);
+      }
+
+      // 顶部品牌与 Hero
+      document.getElementById('nav-brand-name').textContent = SITE_CONFIG.profile.name;
+      document.getElementById('nav-brand-dot').textContent = SITE_CONFIG.profile.initials || 'N';
+      document.getElementById('hero-name').textContent = SITE_CONFIG.profile.name;
+      document.getElementById('hero-handle').textContent = SITE_CONFIG.profile.handle || '';
+      document.getElementById('hero-role').textContent = SITE_CONFIG.profile.role || '';
+      document.getElementById('hero-bio').textContent = SITE_CONFIG.profile.bio || '';
+
+      const heroAvatar = document.getElementById('hero-avatar');
+      const safeAvatar = sanitizeUrl(SITE_CONFIG.profile.avatarUrl);
+      heroAvatar.textContent = '';
+      if (safeAvatar) {
+        const avatarImg = document.createElement('img');
+        avatarImg.src = safeAvatar;
+        avatarImg.alt = SITE_CONFIG.profile.name + ' 的头像';
+        avatarImg.className = 'h-full w-full object-cover';
+        avatarImg.onerror = () => {
+          heroAvatar.textContent = SITE_CONFIG.profile.initials || 'N';
+        };
+        heroAvatar.appendChild(avatarImg);
+      } else {
+        heroAvatar.textContent = SITE_CONFIG.profile.initials || 'N';
+      }
+
+      const btnPrimary = document.getElementById('hero-btn-primary');
+      btnPrimary.href = sanitizeUrl(SITE_CONFIG.heroButtons.primary.href) || '#projects';
+      document.getElementById('hero-btn-primary-text').textContent = SITE_CONFIG.heroButtons.primary.label;
+      btnPrimary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.primary.icon || 'apps';
+
+      const btnSecondary = document.getElementById('hero-btn-secondary');
+      btnSecondary.href = sanitizeUrl(SITE_CONFIG.heroButtons.secondary.href) || '#contact';
+      document.getElementById('hero-btn-secondary-text').textContent = SITE_CONFIG.heroButtons.secondary.label;
+      btnSecondary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.secondary.icon || 'mail';
+
+      // 社交链接（Hero 栏 & Contact 栏）
+      const heroSocials = document.getElementById('hero-socials');
+      const contactSocials = document.getElementById('contact-social-buttons');
+      (SITE_CONFIG.socialLinks || []).forEach(item => {
+        const url = sanitizeUrl(item.url);
+        if (!url) return;
+
+        // Hero 简洁图标文字链接
+        const link = el('a', 'md-state inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium');
+        link.href = url;
+        link.style.color = 'var(--md-sys-color-on-surface-variant)';
+        if (url.startsWith('http')) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        link.appendChild(createIcon(item.icon));
+        link.appendChild(el('span', '', item.label));
+        heroSocials.appendChild(link);
+
+        // Contact Outlined 按钮
+        const cBtn = el('a', 'md-btn md-btn-outlined md-state');
+        cBtn.href = url;
+        if (url.startsWith('http')) {
+          cBtn.target = '_blank';
+          cBtn.rel = 'noopener noreferrer';
+        }
+        cBtn.appendChild(createIcon(item.icon));
+        cBtn.appendChild(el('span', '', item.label));
+        contactSocials.appendChild(cBtn);
+      });
+
+      // About 板块
+      document.getElementById('about-heading').textContent = SITE_CONFIG.about.heading || '关于我';
+      const aboutParas = document.getElementById('about-paragraphs');
+      (SITE_CONFIG.about.paragraphs || []).forEach(text => {
+        aboutParas.appendChild(el('p', '', text));
+      });
+
+      const infoList = document.getElementById('about-info-list');
+      (SITE_CONFIG.about.infoItems || []).forEach(item => {
+        const li = el('li', 'flex items-center gap-3.5 px-5 py-4');
+        li.style.borderColor = 'var(--md-sys-color-outline-variant)';
+        const iconWrap = el('span', 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full');
+        iconWrap.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+        iconWrap.style.color = 'var(--md-sys-color-on-surface-variant)';
+        iconWrap.appendChild(el('span', 'material-symbols-outlined', item.icon || 'info'));
+        const textWrap = el('div', 'min-w-0');
+        const label = el('div', 'text-xs font-medium', item.label);
+        label.style.color = 'var(--md-sys-color-on-surface-variant)';
+        const val = el('div', 'text-sm font-medium break-words', item.value);
+        val.style.color = 'var(--md-sys-color-on-surface)';
+        textWrap.appendChild(label);
+        textWrap.appendChild(val);
+        li.appendChild(iconWrap);
+        li.appendChild(textWrap);
+        infoList.appendChild(li);
+      });
+
+      // Skills 板块
+      const skillsContainer = document.getElementById('skills-container');
+      (SITE_CONFIG.skills || []).forEach(group => {
+        const block = el('div');
+        const heading = el('h3', 'mb-3 text-sm font-medium', group.category);
+        heading.style.color = 'var(--md-sys-color-on-surface-variant)';
+        const chipRow = el('div', 'flex flex-wrap gap-2');
+        (group.items || []).forEach(skill => {
+          chipRow.appendChild(el('span', 'md-chip', skill));
+        });
+        block.appendChild(heading);
+        block.appendChild(chipRow);
+        skillsContainer.appendChild(block);
+      });
+
+      // Projects 板块与自动筛选
+      const projectFilters = document.getElementById('project-filters');
+      const projectsGrid = document.getElementById('projects-grid');
+      const projects = SITE_CONFIG.projects || [];
+      const categories = ['全部', ...Array.from(new Set(projects.map(p => p.category).filter(Boolean)))];
+      let activeCategory = '全部';
+
+      function renderFilterChips() {
+        projectFilters.textContent = '';
+        categories.forEach(cat => {
+          const isSelected = cat === activeCategory;
+          const btn = el('button', `md-chip md-filter-chip md-state${isSelected ? ' selected' : ''}`);
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isSelected));
+          if (isSelected) {
+            const check = el('span', 'material-symbols-outlined text-[16px]', 'check');
+            btn.appendChild(check);
+          }
+          btn.appendChild(el('span', '', cat));
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderFilterChips();
+            renderProjects();
+          });
+          projectFilters.appendChild(btn);
+        });
+      }
+
+      function renderProjects() {
+        projectsGrid.textContent = '';
+        const visible = activeCategory === '全部'
+          ? projects
+          : projects.filter(p => p.category === activeCategory);
+
+        if (visible.length === 0) {
+          const empty = el('p', 'col-span-full py-10 text-center text-sm', '该分类下暂无项目。');
+          empty.style.color = 'var(--md-sys-color-on-surface-variant)';
+          projectsGrid.appendChild(empty);
+          return;
+        }
+
+        visible.forEach(project => {
+          const card = el('article', 'md-card-outlined md-card-interactive flex flex-col overflow-hidden cursor-pointer');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `查看 ${project.title} 详情`);
+
+          // 媒体区
+          card.appendChild(buildProjectMedia(project, false));
+
+          // 内容区
+          const body = el('div', 'flex flex-1 flex-col p-5');
+          const titleRow = el('div', 'flex items-start justify-between gap-2');
+          const title = el('h3', 'text-lg font-medium', project.title);
+          title.style.color = 'var(--md-sys-color-on-surface)';
+          titleRow.appendChild(title);
+          if (project.category) {
+            const badge = el('span', 'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium', project.category);
+            badge.style.backgroundColor = 'var(--md-sys-color-surface-container-high)';
+            badge.style.color = 'var(--md-sys-color-on-surface-variant)';
+            titleRow.appendChild(badge);
+          }
+          body.appendChild(titleRow);
+
+          const summary = el('p', 'mt-2 text-sm leading-relaxed flex-1', project.summary);
+          summary.style.color = 'var(--md-sys-color-on-surface-variant)';
+          body.appendChild(summary);
+
+          if (Array.isArray(project.tags) && project.tags.length > 0) {
+            const tagsWrap = el('div', 'mt-3 flex flex-wrap gap-1.5');
+            project.tags.forEach(tag => {
+              const t = el('span', 'rounded px-2 py-0.5 text-xs', tag);
+              t.style.backgroundColor = 'var(--md-sys-color-surface-container)';
+              t.style.color = 'var(--md-sys-color-on-surface-variant)';
+              tagsWrap.appendChild(t);
+            });
+            body.appendChild(tagsWrap);
+          }
+
+          // 卡片底部操作区
+          const actions = el('div', 'mt-4 flex flex-wrap items-center justify-end gap-1 pt-2');
+          const detailBtn = el('button', 'md-btn md-btn-text md-state', '详情');
+          detailBtn.type = 'button';
+          detailBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openDialog(project);
+          });
+          actions.appendChild(detailBtn);
+
+          const repoUrl = sanitizeUrl(project.repoUrl);
+          if (repoUrl) {
+            const repoLink = el('a', 'md-btn md-btn-text md-state', '源码');
+            repoLink.href = repoUrl;
+            repoLink.target = '_blank';
+            repoLink.rel = 'noopener noreferrer';
+            repoLink.addEventListener('click', (e) => e.stopPropagation());
+            actions.appendChild(repoLink);
+          }
+
+          const demoUrl = sanitizeUrl(project.demoUrl);
+          if (demoUrl) {
+            const demoLink = el('a', 'md-btn md-btn-tonal md-state', '访问');
+            demoLink.href = demoUrl;
+            demoLink.target = '_blank';
+            demoLink.rel = 'noopener noreferrer';
+            demoLink.addEventListener('click', (e) => e.stopPropagation());
+            actions.appendChild(demoLink);
+          }
+
+          body.appendChild(actions);
+          card.appendChild(body);
+
+          card.addEventListener('click', () => openDialog(project));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDialog(project);
+            }
+          });
+
+          projectsGrid.appendChild(card);
+        });
+      }
+
+      renderFilterChips();
+      renderProjects();
+
+      // Timeline 板块
+      const timelineList = document.getElementById('timeline-list');
+      (SITE_CONFIG.timeline || []).forEach(entry => {
+        const li = el('li', 'grid grid-cols-1 gap-2 px-5 py-5 sm:grid-cols-12 sm:gap-4 sm:px-6');
+        li.style.borderColor = 'var(--md-sys-color-outline-variant)';
+
+        const period = el('div', 'text-xs font-medium pt-1 sm:col-span-3', entry.period);
+        period.style.color = 'var(--md-sys-color-on-surface-variant)';
+
+        const content = el('div', 'sm:col-span-9');
+        const title = el('h3', 'text-base font-medium', entry.title);
+        title.style.color = 'var(--md-sys-color-on-surface)';
+        content.appendChild(title);
+
+        if (entry.subtitle) {
+          const sub = el('div', 'mt-0.5 text-sm', entry.subtitle);
+          sub.style.color = 'var(--md-sys-color-primary)';
+          content.appendChild(sub);
+        }
+
+        if (entry.description) {
+          const desc = el('p', 'mt-2 text-sm leading-relaxed', entry.description);
+          desc.style.color = 'var(--md-sys-color-on-surface-variant)';
+          content.appendChild(desc);
+        }
+
+        li.appendChild(period);
+        li.appendChild(content);
+        timelineList.appendChild(li);
+      });
+
+      // Contact 与 Footer
+      document.getElementById('contact-heading').textContent = SITE_CONFIG.contact.heading || '联系';
+      document.getElementById('contact-desc').textContent = SITE_CONFIG.contact.description || '';
+      document.getElementById('contact-email-text').textContent = SITE_CONFIG.profile.email || '';
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyToClipboard(SITE_CONFIG.profile.email || '', `已复制邮箱：${SITE_CONFIG.profile.email}`);
+      });
+
+      document.getElementById('footer-copyright').textContent = SITE_CONFIG.footer.copyright || '';
+      const extraNoteEl = document.getElementById('footer-extra-note');
+      if (SITE_CONFIG.footer.extraNote && SITE_CONFIG.footer.extraNote.trim()) {
+        extraNoteEl.textContent = SITE_CONFIG.footer.extraNote;
+        extraNoteEl.classList.remove('hidden');
+      }
+
+      // ---------------------------------------------------------
+      // 4. 项目详情 MD3 Dialog
+      // ---------------------------------------------------------
+      const dialog = document.getElementById('project-dialog');
+      const dialogMedia = document.getElementById('dialog-media');
+      const dialogCategory = document.getElementById('dialog-category');
+      const dialogTitle = document.getElementById('dialog-title');
+      const dialogDetail = document.getElementById('dialog-detail');
+      const dialogTags = document.getElementById('dialog-tags');
+      const dialogRepoLink = document.getElementById('dialog-repo-link');
+      const dialogDemoLink = document.getElementById('dialog-demo-link');
+      const dialogCloseBtn = document.getElementById('dialog-close-btn');
+      let lastFocusedEl = null;
+
+      function openDialog(project) {
+        lastFocusedEl = document.activeElement;
+        dialogMedia.textContent = '';
+        dialogMedia.appendChild(buildProjectMedia(project, true));
+
+        dialogCategory.textContent = project.category || '';
+        dialogCategory.style.display = project.category ? 'inline-flex' : 'none';
+        dialogTitle.textContent = project.title || '';
+        dialogDetail.textContent = project.detail || project.summary || '';
+
+        dialogTags.textContent = '';
+        (project.tags || []).forEach(tag => {
+          dialogTags.appendChild(el('span', 'md-chip', tag));
+        });
+
+        const repoUrl = sanitizeUrl(project.repoUrl);
+        if (repoUrl) {
+          dialogRepoLink.href = repoUrl;
+          dialogRepoLink.classList.remove('hidden');
+        } else {
+          dialogRepoLink.classList.add('hidden');
+        }
+
+        const demoUrl = sanitizeUrl(project.demoUrl);
+        if (demoUrl) {
+          dialogDemoLink.href = demoUrl;
+          dialogDemoLink.classList.remove('hidden');
+        } else {
+          dialogDemoLink.classList.add('hidden');
+        }
+
+        dialog.classList.add('open');
+        dialogCloseBtn.focus();
+      }
+
+      function closeDialog() {
+        dialog.classList.remove('open');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      dialogCloseBtn.addEventListener('click', closeDialog);
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) closeDialog();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dialog.classList.contains('open')) {
+          closeDialog();
+        }
+      });
+
+      // ---------------------------------------------------------
+      // 5. 滚动监听：Top App Bar 背景过渡 & 导航高亮同步
+      // ---------------------------------------------------------
+      const topAppBar = document.getElementById('top-app-bar');
+      const sectionIds = ['home', 'about', 'projects', 'timeline', 'contact'];
+      const navItems = Array.from(document.querySelectorAll('[data-nav]'));
+
+      function syncOnScroll() {
+        topAppBar.classList.toggle('scrolled', window.scrollY > 12);
+        const scrollPos = window.scrollY + 140;
+        let current = 'home';
+        for (const id of sectionIds) {
+          const sec = document.getElementById(id);
+          if (sec && scrollPos >= sec.offsetTop) {
+            current = id;
+          }
+        }
+        navItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('data-nav') === current);
+        });
+      }
+
+      window.addEventListener('scroll', syncOnScroll, { passive: true });
+      syncOnScroll();
+    })();
+  </script>
+</body>
+</html>
