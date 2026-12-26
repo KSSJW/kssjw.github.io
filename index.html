@@ -1316,34 +1316,37 @@
           ]
         },
         {
-          id: 'resources',
-          icon: 'inventory_2',
+          id: 'stack',
+          icon: 'layers',
           defaultExpanded: true,
-          title: { en: 'Resources', 'zh-CN': '资源' },
+          title: { en: 'Tech Stack', 'zh-CN': '技术栈' },
           description: {
-            en: 'Personal asset curation & delivery',
-            'zh-CN': '个人素材管理与静态分发'
+            en: 'Languages, UI & daily environment',
+            'zh-CN': '编程语言、界面与开发环境'
           },
           leaves: [
             {
-              title: { en: 'Assetarium', 'zh-CN': '资源瓶' },
-              icon: 'science',
+              title: { en: 'Languages', 'zh-CN': '编程语言' },
+              icon: 'code',
               description: {
-                en: 'Personal static asset repository on GitHub',
-                'zh-CN': '个人 GitHub 静态资源仓库'
-              },
-              href: 'https://github.com/KSSJW/assetarium'
-            },
-            {
-              title: { en: 'Static Delivery', 'zh-CN': '静态分发' },
-              icon: 'cloud_done',
-              description: {
-                en: 'Single-commit snapshots & GitHub Pages delivery',
-                'zh-CN': '单提交快照与 GitHub Pages 分发'
+                en: 'Java, Dart',
+                'zh-CN': 'Java, Dart'
               },
               detail: {
-                en: 'Maintains static media with single-commit snapshot workflows to avoid binary history bloat, paired with clean GitHub Pages URLs.',
-                'zh-CN': '采用单提交快照机制避免二进制历史膨胀，并搭配干净稳定的 GitHub Pages 地址对外引用。'
+                en: 'Mainly writes Java and Dart for desktop applications and UI refinements.Familiar with HTML/CSS/JS for lightweight web pages.',
+                'zh-CN': '主力使用 Java 和 Dart 开发桌面应用与 UI 改进。偶尔使用 HTML/CSS/JS 维护轻量静态页面。'
+              }
+            },
+            {
+              title: { en: 'Tools & OS', 'zh-CN': '工具与系统' },
+              icon: 'terminal',
+              description: {
+                en: 'Arch Linux, Git & GitHub Actions',
+                'zh-CN': 'Arch Linux、Git 与 GitHub Actions'
+              },
+              detail: {
+                en: 'Daily drives Arch Linux.Uses Git, GitHub Actions, and IDEs for development and automation.',
+                'zh-CN': '日常主力使用 Arch Linux。借助 Git、GitHub Actions 与常用 IDE 完成开发和自动化。'
               }
             }
           ]
@@ -1434,11 +1437,20 @@
               href: 'https://github.com/KSSJW'
             },
             {
+              title: { en: 'Email', 'zh-CN': '电子邮箱' },
+              icon: 'email',
+              description: {
+                en: 'Send an email',
+                'zh-CN': '发一封电子邮件'
+              },
+              href: 'mailto:contact@fuseleaf.org'
+            },
+            {
               title: { en: 'FuseLeaf Studio', 'zh-CN': 'FuseLeaf Studio' },
               icon: 'public',
               description: {
-                en: 'Visit the FuseLeaf studio website',
-                'zh-CN': '访问 FuseLeaf 工作室官方网站'
+                en: 'Visit the FuseLeaf Studio website',
+                'zh-CN': '访问 FuseLeaf Studio 官方网站'
               },
               href: 'https://fuseleaf.org'
             }
