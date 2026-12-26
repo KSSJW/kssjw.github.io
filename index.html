@@ -1515,7 +1515,7 @@
        ===================================================================== */
     let currentLang = SITE_CONFIG.defaultLang;
     let themeMode = SITE_CONFIG.defaultThemeMode;
-    let viewMode = 'web'; // 'web' | 'list'
+    let viewMode = window.matchMedia('(max-width: 767px)').matches ? 'list' : 'web'; // 'web' | 'list'
     let geometryMode = SITE_CONFIG.defaultGeometry;
     let showSilk = SITE_CONFIG.defaultShowSilk;
     let hoveredBranchId = null;
@@ -2499,11 +2499,14 @@
     document.title = tUI().pageTitle;
     applyTheme(themeMode);
     renderAll(true);
+    applyViewMode();
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        computeAndApplyWebLayout();
-        fitToView();
+        if (viewMode === 'web') {
+          computeAndApplyWebLayout();
+          fitToView();
+        }
       });
     }
   </script>
