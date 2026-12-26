@@ -1,1325 +1,2497 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KSSJW Home</title>
-  <meta name="description" content="KSSJW Home">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KSSJW · Independent Developer &amp; Tooling Enthusiast</title>
+  <meta name="description" content="Personal 360-degree Material Design 3 spider-web mind-map for KSSJW — Java &amp; UI work, Linux workflows, FuseLeaf studio, and static web assets.">
 
-  <!-- Google Fonts: Roboto, Noto Sans SC & Material Symbols Outlined -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans SC & Material Symbols Outlined -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
     /* =====================================================================
-       Material Design 3 Baseline 色彩系统 (CSS Custom Properties)
+       1. Material Design 3 Design Tokens — Warm Apricot Palette
        ===================================================================== */
     :root {
-      /* 品牌色 / Primary */
-      --md-sys-color-primary: #6750A4;
+      color-scheme: light;
+
+      /* Primary — Warm Apricot */
+      --md-sys-color-primary: #9A461C;
       --md-sys-color-on-primary: #FFFFFF;
-      --md-sys-color-primary-container: #EADDFF;
-      --md-sys-color-on-primary-container: #21005D;
+      --md-sys-color-primary-container: #FFDBC9;
+      --md-sys-color-on-primary-container: #331200;
 
-      /* 次要色 / Secondary */
-      --md-sys-color-secondary: #625B71;
+      /* Secondary — Warm Cocoa / Terracotta */
+      --md-sys-color-secondary: #765848;
       --md-sys-color-on-secondary: #FFFFFF;
-      --md-sys-color-secondary-container: #E8DEF8;
-      --md-sys-color-on-secondary-container: #1D192B;
+      --md-sys-color-secondary-container: #FFDBC9;
+      --md-sys-color-on-secondary-container: #2B160A;
 
-      /* 第三色 / Tertiary */
-      --md-sys-color-tertiary: #7D5260;
+      /* Tertiary — Amber-Olive / Honey */
+      --md-sys-color-tertiary: #6B5D2F;
       --md-sys-color-on-tertiary: #FFFFFF;
-      --md-sys-color-tertiary-container: #FFD8E4;
-      --md-sys-color-on-tertiary-container: #31111D;
+      --md-sys-color-tertiary-container: #F4E2A7;
+      --md-sys-color-on-tertiary-container: #231B00;
 
-      /* 表面色 / Surface (色调层级) */
-      --md-sys-color-surface: #FEF7FF;
-      --md-sys-color-surface-dim: #DED8E1;
-      --md-sys-color-surface-bright: #FEF7FF;
+      /* Surface ramp — Sunlit Apricot Cream */
+      --md-sys-color-surface: #FFF8F5;
+      --md-sys-color-surface-dim: #E6D6CE;
+      --md-sys-color-surface-bright: #FFF8F5;
       --md-sys-color-surface-container-lowest: #FFFFFF;
-      --md-sys-color-surface-container-low: #F7F2FA;
-      --md-sys-color-surface-container: #F3EDF7;
-      --md-sys-color-surface-container-high: #ECE6F0;
-      --md-sys-color-surface-container-highest: #E6E0E9;
-      --md-sys-color-on-surface: #1D1B20;
-      --md-sys-color-on-surface-variant: #49454F;
+      --md-sys-color-surface-container-low: #FBF1EB;
+      --md-sys-color-surface-container: #F5EAE4;
+      --md-sys-color-surface-container-high: #EFE3DC;
+      --md-sys-color-surface-container-highest: #E9DBD4;
 
-      /* 描边与反色 / Outline & Inverse */
-      --md-sys-color-outline: #79747E;
-      --md-sys-color-outline-variant: #CAC4D0;
-      --md-sys-color-inverse-surface: #322F35;
-      --md-sys-color-inverse-on-surface: #F5EFF7;
-      --md-sys-color-inverse-primary: #D0BCFF;
+      /* Content & Outline */
+      --md-sys-color-on-surface: #231914;
+      --md-sys-color-on-surface-variant: #53433B;
+      --md-sys-color-outline: #85736A;
+      --md-sys-color-outline-variant: #D8C2B6;
+      --md-sys-color-shadow: #1A0E07;
+      --md-sys-color-scrim: rgba(26, 14, 7, 0.44);
 
-      /* MD3 标准 7 级圆角比例 */
-      --md-sys-shape-corner-none: 0px;
-      --md-sys-shape-corner-xs: 4px;
-      --md-sys-shape-corner-sm: 8px;
-      --md-sys-shape-corner-md: 12px;
-      --md-sys-shape-corner-lg: 16px;
-      --md-sys-shape-corner-xl: 28px;
-      --md-sys-shape-corner-full: 9999px;
+      /* Elevation */
+      --md-elevation-1: 0 1px 3px rgba(58, 30, 12, 0.08), 0 1px 2px rgba(58, 30, 12, 0.04);
+      --md-elevation-2: 0 3px 10px rgba(58, 30, 12, 0.11), 0 1px 3px rgba(58, 30, 12, 0.06);
+      --md-elevation-3: 0 8px 24px rgba(58, 30, 12, 0.16), 0 3px 8px rgba(58, 30, 12, 0.08);
 
-      /* MD3 标准缓动曲线与过渡时长 */
-      --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-      --md-sys-motion-duration-short: 200ms;
-      --md-sys-motion-duration-medium: 280ms;
+      /* Typography & Motion */
+      --md-font-display: 'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --md-font-body: 'Inter', 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --md-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+      --md-duration-short: 180ms;
+      --md-duration-medium: 320ms;
 
-      /* 排版字体 */
-      --md-ref-typeface-plain: 'Roboto', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      /* Canvas & Translucent HUD */
+      --canvas-dot: rgba(133, 115, 106, 0.22);
+      --hud-bg: rgba(251, 241, 235, 0.88);
+      --web-ring-opacity: 0.52;
+      --web-silk-opacity: 0.38;
+      --spoke-opacity: 0.62;
     }
 
-    /* 深色模式 / Dark Theme */
-    [data-theme="dark"] {
-      --md-sys-color-primary: #D0BCFF;
-      --md-sys-color-on-primary: #381E72;
-      --md-sys-color-primary-container: #4F378B;
-      --md-sys-color-on-primary-container: #EADDFF;
+    /* CSS system dark-mode fallback when JS has not explicitly locked light */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --md-sys-color-primary: #FFB68E;
+        --md-sys-color-on-primary: #562000;
+        --md-sys-color-primary-container: #783206;
+        --md-sys-color-on-primary-container: #FFDBC9;
 
-      --md-sys-color-secondary: #CCC2DC;
-      --md-sys-color-on-secondary: #332D41;
-      --md-sys-color-secondary-container: #4A4458;
-      --md-sys-color-on-secondary-container: #E8DEF8;
+        --md-sys-color-secondary: #E6BEA8;
+        --md-sys-color-on-secondary: #432B1D;
+        --md-sys-color-secondary-container: #5C4031;
+        --md-sys-color-on-secondary-container: #FFDBC9;
 
-      --md-sys-color-tertiary: #EFB8C8;
-      --md-sys-color-on-tertiary: #492532;
-      --md-sys-color-tertiary-container: #633B48;
-      --md-sys-color-on-tertiary-container: #FFD8E4;
+        --md-sys-color-tertiary: #D7C68C;
+        --md-sys-color-on-tertiary: #3A3006;
+        --md-sys-color-tertiary-container: #52461B;
+        --md-sys-color-on-tertiary-container: #F4E2A7;
 
-      --md-sys-color-surface: #141218;
-      --md-sys-color-surface-dim: #141218;
-      --md-sys-color-surface-bright: #3B383E;
-      --md-sys-color-surface-container-lowest: #0F0D13;
-      --md-sys-color-surface-container-low: #1D1B20;
-      --md-sys-color-surface-container: #211F26;
-      --md-sys-color-surface-container-high: #2B2930;
-      --md-sys-color-surface-container-highest: #36343B;
-      --md-sys-color-on-surface: #E6E0E9;
-      --md-sys-color-on-surface-variant: #CAC4D0;
+        --md-sys-color-surface: #1A120D;
+        --md-sys-color-surface-dim: #1A120D;
+        --md-sys-color-surface-bright: #423730;
+        --md-sys-color-surface-container-lowest: #140D09;
+        --md-sys-color-surface-container-low: #221A15;
+        --md-sys-color-surface-container: #271E19;
+        --md-sys-color-surface-container-high: #322822;
+        --md-sys-color-surface-container-highest: #3D332D;
 
-      --md-sys-color-outline: #938F99;
-      --md-sys-color-outline-variant: #49454F;
-      --md-sys-color-inverse-surface: #E6E0E9;
-      --md-sys-color-inverse-on-surface: #322F35;
-      --md-sys-color-inverse-primary: #6750A4;
+        --md-sys-color-on-surface: #F0DFD6;
+        --md-sys-color-on-surface-variant: #D8C2B6;
+        --md-sys-color-outline: #A08D82;
+        --md-sys-color-outline-variant: #53433B;
+        --md-sys-color-shadow: #000000;
+        --md-sys-color-scrim: rgba(0, 0, 0, 0.6);
+
+        --md-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.24);
+        --md-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.38), 0 2px 4px rgba(0, 0, 0, 0.24);
+        --md-elevation-3: 0 10px 28px rgba(0, 0, 0, 0.48), 0 4px 10px rgba(0, 0, 0, 0.32);
+
+        --canvas-dot: rgba(216, 194, 182, 0.14);
+        --hud-bg: rgba(39, 30, 25, 0.86);
+        --web-ring-opacity: 0.46;
+        --web-silk-opacity: 0.36;
+        --spoke-opacity: 0.58;
+      }
+    }
+
+    /* Explicit dark mode attribute set by theme manager */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --md-sys-color-primary: #FFB68E;
+      --md-sys-color-on-primary: #562000;
+      --md-sys-color-primary-container: #783206;
+      --md-sys-color-on-primary-container: #FFDBC9;
+
+      --md-sys-color-secondary: #E6BEA8;
+      --md-sys-color-on-secondary: #432B1D;
+      --md-sys-color-secondary-container: #5C4031;
+      --md-sys-color-on-secondary-container: #FFDBC9;
+
+      --md-sys-color-tertiary: #D7C68C;
+      --md-sys-color-on-tertiary: #3A3006;
+      --md-sys-color-tertiary-container: #52461B;
+      --md-sys-color-on-tertiary-container: #F4E2A7;
+
+      --md-sys-color-surface: #1A120D;
+      --md-sys-color-surface-dim: #1A120D;
+      --md-sys-color-surface-bright: #423730;
+      --md-sys-color-surface-container-lowest: #140D09;
+      --md-sys-color-surface-container-low: #221A15;
+      --md-sys-color-surface-container: #271E19;
+      --md-sys-color-surface-container-high: #322822;
+      --md-sys-color-surface-container-highest: #3D332D;
+
+      --md-sys-color-on-surface: #F0DFD6;
+      --md-sys-color-on-surface-variant: #D8C2B6;
+      --md-sys-color-outline: #A08D82;
+      --md-sys-color-outline-variant: #53433B;
+      --md-sys-color-shadow: #000000;
+      --md-sys-color-scrim: rgba(0, 0, 0, 0.6);
+
+      --md-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.24);
+      --md-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.38), 0 2px 4px rgba(0, 0, 0, 0.24);
+      --md-elevation-3: 0 10px 28px rgba(0, 0, 0, 0.48), 0 4px 10px rgba(0, 0, 0, 0.32);
+
+      --canvas-dot: rgba(216, 194, 182, 0.14);
+      --hud-bg: rgba(39, 30, 25, 0.86);
+      --web-ring-opacity: 0.46;
+      --web-silk-opacity: 0.36;
+      --spoke-opacity: 0.58;
     }
 
     /* =====================================================================
-       基础样式与 MD3 状态层 (State Layer)
+       2. Base Styles & Utilities
        ===================================================================== */
-    html {
-      scroll-behavior: smooth;
-      font-family: var(--md-ref-typeface-plain);
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--md-font-body);
       background-color: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--md-duration-medium) var(--md-easing-standard),
+                  color var(--md-duration-medium) var(--md-easing-standard);
     }
 
     body {
-      background-color: var(--md-sys-color-surface);
-      color: var(--md-sys-color-on-surface);
-      min-height: 100vh;
-      transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
-                  color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(154, 70, 28, 0.07) 0%, transparent 60%),
+        radial-gradient(var(--canvas-dot) 1.25px, transparent 1.25px);
+      background-size: 100% 100%, 28px 28px;
     }
 
-    /* Material Symbols 统一样式 */
+    body.list-mode {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    :root[data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 182, 142, 0.08) 0%, transparent 56%),
+        radial-gradient(var(--canvas-dot) 1.25px, transparent 1.25px);
+    }
+
     .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
       font-size: 20px;
       line-height: 1;
-      vertical-align: middle;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
       user-select: none;
-    }
-    .icon-filled {
-      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     }
 
-    /* 键盘无障碍焦点环 */
-    :focus-visible {
+    button, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
       outline: 2px solid var(--md-sys-color-primary);
       outline-offset: 2px;
     }
 
-    /* MD3 标准状态层容器 (悬停 8% / 按下 12% 叠加) */
+    /* MD3 State Layer */
     .md-state {
       position: relative;
       overflow: hidden;
-      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
     }
     .md-state::after {
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: inherit;
       background-color: currentColor;
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+      transition: opacity var(--md-duration-short) var(--md-easing-standard);
     }
-    .md-state:hover::after { opacity: 0.08; }
+    .md-state:hover::after { opacity: 0.07; }
     .md-state:active::after { opacity: 0.12; }
 
-    /* MD3 顶部应用栏 (Top App Bar) */
-    .md-top-app-bar {
-      background-color: var(--md-sys-color-surface);
-      border-bottom: 1px solid transparent;
-      transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
-                  border-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
-    }
-    .md-top-app-bar.scrolled {
-      background-color: var(--md-sys-color-surface-container);
-      border-bottom-color: var(--md-sys-color-outline-variant);
+    /* =====================================================================
+       3. Floating Top & Bottom MD3 Toolbars
+       ===================================================================== */
+    .hud-top {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
     }
 
-    /* 桌面端导航链接与激活胶囊 */
-    .md-nav-link {
-      color: var(--md-sys-color-on-surface-variant);
-      border-radius: var(--md-sys-shape-corner-full);
-      height: 36px;
-      padding: 0 16px;
-      font-size: 0.875rem;
-      font-weight: 500;
+    .hud-group {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 9999px;
+      background-color: var(--hud-bg);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-elevation-1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand-pill {
+      padding: 5px 14px 5px 6px;
+      gap: 9px;
+      cursor: pointer;
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      transition: border-color var(--md-duration-short) var(--md-easing-standard);
+    }
+    .brand-pill:hover {
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .brand-monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      white-space: nowrap;
-    }
-    .md-nav-link.active {
-      background-color: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
+      font-family: var(--md-font-display);
+      font-size: 13px;
+      font-weight: 700;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
     }
 
-    /* 移动端底部导航栏 (Bottom Navigation Bar, 80px) */
-    .md-bottom-nav {
-      background-color: var(--md-sys-color-surface-container);
-      border-top: 1px solid var(--md-sys-color-outline-variant);
-      height: 80px;
+    .brand-name {
+      font-family: var(--md-font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
-    .md-bottom-nav-item {
+
+    .hud-divider {
+      width: 1px;
+      height: 20px;
+      margin: 0 2px;
+      background-color: var(--md-sys-color-outline-variant);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
       color: var(--md-sys-color-on-surface-variant);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--md-duration-short) var(--md-easing-standard),
+                  color var(--md-duration-short) var(--md-easing-standard);
+    }
+    .hud-btn:hover {
+      color: var(--md-sys-color-on-surface);
+    }
+    .hud-btn.active {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+    .hud-btn-icon {
+      width: 34px;
+      padding: 0;
+    }
+    .hud-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .hud-bottom {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      transition: opacity var(--md-duration-short) var(--md-easing-standard),
+                  transform var(--md-duration-short) var(--md-easing-standard);
+    }
+    .hud-bottom.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px);
+    }
+
+    .zoom-readout {
+      min-width: 48px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      padding: 0 6px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      border-radius: 9999px;
+    }
+
+    /* =====================================================================
+       4. 360-Degree Spider-Web Pan & Zoom Viewport
+       ===================================================================== */
+    .web-viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      z-index: 1;
+    }
+    .web-viewport.is-panning {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .web-viewport.is-hidden {
+      display: none;
+    }
+
+    /* Large centered virtual stage (2200 x 1600 coordinate space) */
+    .web-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1600px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    /* SVG Graphics Layer (concentric rings, silk filaments, spokes) */
+    .web-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .web-ring {
+      fill: none;
+      stroke: var(--md-sys-color-outline-variant);
+      stroke-width: 1.4;
+      stroke-dasharray: 7 7;
+      opacity: var(--web-ring-opacity);
+      transition: opacity var(--md-duration-medium) var(--md-easing-standard);
+    }
+
+    .web-silk {
+      fill: none;
+      stroke: var(--md-sys-color-outline-variant);
+      stroke-width: 1.3;
+      opacity: var(--web-silk-opacity);
+      transition: opacity var(--md-duration-medium) var(--md-easing-standard),
+                  stroke var(--md-duration-short) var(--md-easing-standard);
+    }
+    .web-silk.is-hidden {
+      opacity: 0;
+    }
+
+    .web-spoke {
+      fill: none;
+      stroke: var(--md-sys-color-outline);
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      opacity: var(--spoke-opacity);
+      transition: stroke var(--md-duration-short) var(--md-easing-standard),
+                  stroke-width var(--md-duration-short) var(--md-easing-standard),
+                  opacity var(--md-duration-short) var(--md-easing-standard);
+    }
+    .web-spoke-leaf {
+      stroke-width: 1.45;
+      stroke-dasharray: 4 3;
+      opacity: 0.48;
+    }
+    .web-spoke.is-highlighted {
+      stroke: var(--md-sys-color-primary);
+      stroke-width: 2.8;
+      stroke-dasharray: none;
+      opacity: 1;
+    }
+    .web-spoke.is-dimmed {
+      opacity: 0.14;
+    }
+
+    .web-anchor-dot {
+      fill: var(--md-sys-color-surface-container-highest);
+      stroke: var(--md-sys-color-outline);
+      stroke-width: 1.5;
+      transition: fill var(--md-duration-short) var(--md-easing-standard),
+                  stroke var(--md-duration-short) var(--md-easing-standard),
+                  opacity var(--md-duration-short) var(--md-easing-standard),
+                  r var(--md-duration-short) var(--md-easing-standard);
+    }
+    .web-anchor-dot.is-highlighted {
+      fill: var(--md-sys-color-primary);
+      stroke: var(--md-sys-color-surface);
+      opacity: 1;
+    }
+    .web-anchor-dot.is-dimmed {
+      opacity: 0.18;
+    }
+
+    /* Nodes layer */
+    .web-nodes-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       5. Central Circular Avatar Hub
+       ===================================================================== */
+    .center-hub {
+      position: absolute;
+      left: 1100px;
+      top: 800px;
+      transform: translate(-50%, -50%);
+      z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      flex: 1;
-      height: 100%;
-      font-size: 0.75rem;
-      font-weight: 500;
+      pointer-events: auto;
     }
-    .md-bottom-nav-pill {
-      width: 64px;
-      height: 32px;
-      border-radius: var(--md-sys-shape-corner-full);
+
+    .avatar-orbit-wrap {
+      position: relative;
+      width: 168px;
+      height: 168px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-    }
-    .md-bottom-nav-item.active {
-      color: var(--md-sys-color-on-surface);
-      font-weight: 700;
-    }
-    .md-bottom-nav-item.active .md-bottom-nav-pill {
-      background-color: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-    }
-    .md-bottom-nav-item.active .material-symbols-outlined {
-      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     }
 
-    /* MD3 按钮 (40px 标准高度, full 圆角) */
-    .md-btn {
+    .avatar-halo-outer {
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--md-sys-color-outline-variant);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .avatar-halo-pulse {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--md-sys-color-primary-container) 0%, transparent 70%);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: softPulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.48; }
+      50% { transform: scale(1.06); opacity: 0.68; }
+    }
+
+    .avatar-btn {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      border: 4px solid var(--md-sys-color-surface-container-lowest);
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--md-elevation-3);
+      background: linear-gradient(145deg, var(--md-sys-color-primary-container) 0%, var(--md-sys-color-tertiary-container) 100%);
+      transition: transform var(--md-duration-short) var(--md-easing-standard);
+    }
+    .avatar-btn:hover {
+      transform: scale(1.045);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-monogram {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--md-font-display);
+      font-size: 62px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--md-sys-color-on-primary-container);
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.36), transparent 52%),
+        linear-gradient(145deg, var(--md-sys-color-primary-container) 0%, var(--md-sys-color-tertiary-container) 100%);
+    }
+    :root[data-theme="dark"] .avatar-monogram {
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 182, 142, 0.2), transparent 52%),
+        linear-gradient(145deg, var(--md-sys-color-primary-container) 0%, var(--md-sys-color-tertiary-container) 100%);
+    }
+
+    .hub-pill {
+      margin-top: 12px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-high);
+      box-shadow: var(--md-elevation-1);
+      text-align: center;
+      cursor: pointer;
+      max-width: 260px;
+      transition: border-color var(--md-duration-short) var(--md-easing-standard),
+                  transform var(--md-duration-short) var(--md-easing-standard);
+    }
+    .hub-pill:hover {
+      border-color: var(--md-sys-color-primary);
+      transform: translateY(-1px);
+    }
+    .hub-name {
+      margin: 0;
+      font-family: var(--md-font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.2;
+    }
+    .hub-role {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--md-sys-color-primary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =====================================================================
+       6. MD3 Branch Cards (Ring 1) & Leaf Cards (Ring 2)
+       ===================================================================== */
+    .node-anchor {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      transition: left var(--md-duration-medium) var(--md-easing-standard),
+                  top var(--md-duration-medium) var(--md-easing-standard),
+                  opacity var(--md-duration-short) var(--md-easing-standard);
+    }
+    .node-anchor.is-collapsed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .node-anchor.is-dimmed {
+      opacity: 0.34;
+    }
+
+    /* Primary Branch Card — Ring 1 */
+    .branch-card {
+      width: 214px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 12px 12px 14px;
+      border-radius: 24px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-high);
+      box-shadow: var(--md-elevation-2);
+      transition: border-color var(--md-duration-short) var(--md-easing-standard),
+                  box-shadow var(--md-duration-short) var(--md-easing-standard),
+                  background-color var(--md-duration-short) var(--md-easing-standard),
+                  transform var(--md-duration-short) var(--md-easing-standard);
+    }
+    .branch-card:hover,
+    .node-anchor.is-highlighted .branch-card {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: var(--md-elevation-3);
+    }
+
+    .branch-main-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .branch-icon-badge {
+      width: 40px;
       height: 40px;
-      border-radius: var(--md-sys-shape-corner-full);
-      padding: 0 24px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
+      border-radius: 14px;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .branch-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .branch-title {
+      margin: 0;
+      font-family: var(--md-font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.2;
+    }
+    .branch-desc {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .branch-toggle-chip {
+      height: 28px;
+      min-width: 34px;
+      padding: 0 7px;
+      border-radius: 9999px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--md-duration-short) var(--md-easing-standard),
+                  color var(--md-duration-short) var(--md-easing-standard),
+                  border-color var(--md-duration-short) var(--md-easing-standard);
+    }
+    .branch-toggle-chip:hover {
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-primary);
+    }
+    .branch-toggle-chip[aria-expanded="true"] {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
+    }
+
+    /* Secondary Leaf Card — Ring 2 */
+    .leaf-card {
+      width: 192px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-low);
+      box-shadow: var(--md-elevation-1);
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--md-duration-short) var(--md-easing-standard),
+                  background-color var(--md-duration-short) var(--md-easing-standard),
+                  box-shadow var(--md-duration-short) var(--md-easing-standard),
+                  transform var(--md-duration-short) var(--md-easing-standard);
+    }
+    .leaf-card:hover,
+    .node-anchor.is-highlighted .leaf-card {
+      border-color: var(--md-sys-color-primary);
+      background-color: var(--md-sys-color-surface-container);
+      box-shadow: var(--md-elevation-2);
+      transform: translateY(-2px);
+    }
+
+    .leaf-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-primary);
+    }
+    .leaf-icon-box .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .leaf-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .leaf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .leaf-title {
+      font-family: var(--md-font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.25;
+    }
+    .leaf-ext {
+      font-size: 14px;
+      color: var(--md-sys-color-primary);
+      flex-shrink: 0;
+    }
+    .leaf-desc {
+      margin: 3px 0 0;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--md-sys-color-on-surface-variant);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       7. Responsive List View (Accessible Grid Alternative)
+       ===================================================================== */
+    .list-view {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 86px 20px 56px;
+    }
+    .list-view.is-active {
+      display: block;
+    }
+
+    .list-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      border-radius: 28px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-elevation-1);
+    }
+    .list-hero-bio {
+      margin: 12px 0 0;
+      max-width: 640px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .list-section-card {
+      padding: 20px;
+      border-radius: 24px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-elevation-1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .list-section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .list-leaf-stack {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      white-space: nowrap;
+    }
+    .list-leaf-stack .leaf-card {
+      width: 100%;
+    }
+
+    /* =====================================================================
+       8. Accessible MD3 Modal Dialog
+       ===================================================================== */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: var(--md-sys-color-scrim);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--md-duration-short) var(--md-easing-standard),
+                  visibility var(--md-duration-short) var(--md-easing-standard);
+    }
+    .dialog-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dialog-surface {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 28px;
+      padding: 24px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-elevation-3);
+      transform: translateY(10px) scale(0.97);
+      transition: transform var(--md-duration-medium) var(--md-easing-standard);
+    }
+    .dialog-backdrop.open .dialog-surface {
+      transform: translateY(0) scale(1);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .dialog-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      flex-shrink: 0;
+    }
+    .dialog-kicker {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--md-sys-color-primary);
+    }
+    .dialog-title {
+      margin: 2px 0 0;
+      font-family: var(--md-font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+    }
+    .dialog-body {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .dialog-links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dialog-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-primary);
+      cursor: pointer;
+    }
+    .dialog-link-chip:hover {
+      border-color: var(--md-sys-color-primary);
+    }
+    .dialog-actions {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .md-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
     }
     .md-btn-filled {
       background-color: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
     }
-    .md-btn-tonal {
-      background-color: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-    }
-    .md-btn-outlined {
-      background-color: transparent;
-      color: var(--md-sys-color-primary);
-      border: 1px solid var(--md-sys-color-outline);
-    }
     .md-btn-text {
-      background-color: transparent;
+      background: transparent;
       color: var(--md-sys-color-primary);
-      padding: 0 12px;
-    }
-    .md-icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--md-sys-shape-corner-full);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--md-sys-color-on-surface-variant);
-      cursor: pointer;
     }
 
-    /* MD3 卡片 */
-    .md-card-tonal {
-      background-color: var(--md-sys-color-surface-container-low);
-      border-radius: var(--md-sys-shape-corner-lg);
-      color: var(--md-sys-color-on-surface);
-    }
-    .md-card-filled {
-      background-color: var(--md-sys-color-surface-container);
-      border-radius: var(--md-sys-shape-corner-lg);
-      color: var(--md-sys-color-on-surface);
-    }
-    .md-card-outlined {
-      background-color: var(--md-sys-color-surface-container-lowest);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: var(--md-sys-shape-corner-md);
-      color: var(--md-sys-color-on-surface);
-      transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-    }
-    .md-card-outlined-lg {
-      border-radius: var(--md-sys-shape-corner-lg);
-    }
-    .md-card-interactive:hover {
-      border-color: var(--md-sys-color-outline);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .hud-btn-label {
+        display: none;
+      }
+      .hud-btn {
+        padding: 0 9px;
+      }
+      .brand-name {
+        display: none;
+      }
+      .brand-pill {
+        padding: 5px;
+      }
     }
 
-    /* MD3 Assist / Filter Chips (32px 高度, 8px 圆角) */
-    .md-chip {
-      height: 32px;
-      border-radius: var(--md-sys-shape-corner-sm);
-      padding: 0 12px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--md-sys-color-outline-variant);
-      color: var(--md-sys-color-on-surface-variant);
-      background-color: transparent;
-      white-space: nowrap;
-    }
-    .md-filter-chip {
-      cursor: pointer;
-    }
-    .md-filter-chip.selected {
-      background-color: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-      border-color: transparent;
-    }
-
-    /* MD3 分割线 */
-    .md-divider {
-      border-color: var(--md-sys-color-outline-variant);
-    }
-
-    /* MD3 Basic Dialog (28px 圆角) */
-    .md-dialog-scrim {
-      background-color: rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  visibility var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-    }
-    .md-dialog-scrim.open {
-      opacity: 1;
-      visibility: visible;
-    }
-    .md-dialog-surface {
-      background-color: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface);
-      border-radius: var(--md-sys-shape-corner-xl);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
-      transform: translateY(12px) scale(0.98);
-      opacity: 0;
-      transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
-                  opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-    }
-    .md-dialog-scrim.open .md-dialog-surface {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
-
-    /* MD3 Snackbar (4px 圆角, inverse-surface) */
-    .md-snackbar {
-      background-color: var(--md-sys-color-inverse-surface);
-      color: var(--md-sys-color-inverse-on-surface);
-      border-radius: var(--md-sys-shape-corner-xs);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-      transform: translate(-50%, 16px);
-      opacity: 0;
-      visibility: hidden;
-      transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  visibility var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-    }
-    .md-snackbar.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      visibility: visible;
-    }
-
-    /* 尊重用户的减弱动态效果设置 */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
+
+  <!-- Synchronous pre-paint script to prevent flash of wrong theme (FOUC) -->
+  <script>
+    (function () {
+      try {
+        var key = 'kssjw-theme-mode';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch (e) {
+        // Safe fallback to CSS media query
+      }
+    })();
+  </script>
 </head>
-<body class="pb-24 md:pb-0">
+<body>
+  <!-- Floating top control bar (populated dynamically from SITE_CONFIG) -->
+  <header class="hud-top">
+    <button id="brand-pill" type="button" class="hud-group brand-pill md-state">
+      <span id="brand-monogram" class="brand-monogram"></span>
+      <span id="brand-name" class="brand-name"></span>
+    </button>
 
-  <!-- =====================================================================
-       顶部应用栏 (Top App Bar · 64px)
-       ===================================================================== -->
-  <header id="top-app-bar" class="md-top-app-bar sticky top-0 z-30 h-16 w-full">
-    <div class="mx-auto flex h-full max-w-[1040px] items-center justify-between px-4 sm:px-6">
-      <!-- 左侧品牌/姓名 -->
-      <a href="#home" class="md-state flex items-center gap-2.5 rounded-full px-2 py-1.5 text-[18px] font-medium tracking-tight" style="color: var(--md-sys-color-on-surface);">
-        <span id="nav-brand-dot" class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">N</span>
-        <span id="nav-brand-name"></span>
-      </a>
-
-      <!-- 右侧导航与深浅色切换 -->
-      <div class="flex items-center gap-1 sm:gap-2">
-        <nav aria-label="主导航" class="hidden md:flex items-center gap-1 mr-2">
-          <a href="#home" data-nav="home" class="md-nav-link md-state active">首页</a>
-          <a href="#about" data-nav="about" class="md-nav-link md-state">关于</a>
-          <a href="#projects" data-nav="projects" class="md-nav-link md-state">项目</a>
-          <a href="#timeline" data-nav="timeline" class="md-nav-link md-state">经历</a>
-          <a href="#contact" data-nav="contact" class="md-nav-link md-state">联系</a>
-        </nav>
-
-        <button id="theme-toggle" type="button" class="md-icon-btn md-state" aria-label="切换浅色或深色模式" title="切换深浅色主题">
-          <span id="theme-toggle-icon" class="material-symbols-outlined">dark_mode</span>
-        </button>
-      </div>
+    <div id="top-controls" class="hud-group" role="toolbar">
+      <div id="view-switcher" class="seg-group" role="group"></div>
+      <span class="hud-divider" aria-hidden="true"></span>
+      <div id="lang-switcher" class="seg-group" role="group"></div>
+      <span class="hud-divider" aria-hidden="true"></span>
+      <div id="theme-switcher" class="seg-group" role="group"></div>
     </div>
   </header>
 
-  <!-- =====================================================================
-       主体内容容器 (最大宽度 1040px，保持克制留白)
-       ===================================================================== -->
-  <main class="mx-auto max-w-[1040px] px-4 sm:px-6">
-
-    <!-- 1. Hero 首屏 -->
-    <section id="home" class="scroll-mt-20 py-14 sm:py-20 md:py-24">
-      <div class="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-10">
-        <!-- 头像容器 (avatarUrl 为空时自动显示首字母圆形徽标) -->
-        <div id="hero-avatar" class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full text-4xl font-medium sm:h-28 sm:w-28"
-             style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
-        </div>
-
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 id="hero-name" class="text-3xl font-medium tracking-tight sm:text-4xl" style="color: var(--md-sys-color-on-surface);"></h1>
-            <span id="hero-handle" class="text-sm font-normal" style="color: var(--md-sys-color-on-surface-variant);"></span>
-          </div>
-
-          <p id="hero-role" class="mt-2 text-lg font-normal" style="color: var(--md-sys-color-primary);"></p>
-
-          <p id="hero-bio" class="mt-4 max-w-2xl text-base leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);"></p>
-
-          <!-- 操作按钮与社交链接 -->
-          <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a id="hero-btn-primary" href="#projects" class="md-btn md-btn-filled md-state">
-              <span class="material-symbols-outlined"></span>
-              <span id="hero-btn-primary-text"></span>
-            </a>
-            <a id="hero-btn-secondary" href="#contact" class="md-btn md-btn-outlined md-state">
-              <span class="material-symbols-outlined"></span>
-              <span id="hero-btn-secondary-text"></span>
-            </a>
-            <a id="hero-btn-tertiary" href="#contact" class="md-btn md-btn-outlined md-state">
-              <span class="material-symbols-outlined"></span>
-              <span id="hero-btn-tertiary-text"></span>
-            </a>
-          </div>
-
-          <div id="hero-socials" class="mt-5 flex flex-wrap items-center gap-1" aria-label="社交链接">
-            <!-- 由 SITE_CONFIG.socialLinks 动态渲染 -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="md-divider border-t">
-
-    <!-- 2. 关于 (About) -->
-    <section id="about" class="scroll-mt-20 py-14 sm:py-16">
-      <div class="mb-6 flex items-center gap-2.5">
-        <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">person</span>
-        <h2 id="about-heading" class="text-2xl font-medium tracking-tight">关于我</h2>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
-        <!-- 左侧：Filled Tonal Card 简介段落 -->
-        <div class="md-card-tonal p-6 sm:p-7 md:col-span-7">
-          <div id="about-paragraphs" class="space-y-4 text-[15px] leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">
-            <!-- 由 SITE_CONFIG.about.paragraphs 动态渲染 -->
-          </div>
-        </div>
-
-        <!-- 右侧：Outlined Card 结构化信息列表 -->
-        <div class="md-card-outlined md-card-outlined-lg overflow-hidden md:col-span-5">
-          <ul id="about-info-list" class="divide-y" style="border-color: var(--md-sys-color-outline-variant);">
-            <!-- 由 SITE_CONFIG.about.infoItems 动态渲染 -->
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 技能与工具 (Skills) -->
-    <section id="skills" class="scroll-mt-20 pb-14 sm:pb-16">
-      <div class="mb-6 flex items-center gap-2.5">
-        <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">code</span>
-        <h2 class="text-2xl font-medium tracking-tight">技能与工具</h2>
-      </div>
-
-      <div id="skills-container" class="md-card-tonal space-y-6 p-6 sm:p-7">
-        <!-- 由 SITE_CONFIG.skills 动态渲染 -->
-      </div>
-    </section>
-
-    <hr class="md-divider border-t">
-
-    <!-- 4. 项目展示 (Projects) -->
-    <section id="projects" class="scroll-mt-20 py-14 sm:py-16">
-      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">folder_open</span>
-          <h2 class="text-2xl font-medium tracking-tight">项目</h2>
-        </div>
-
-        <!-- 分类 Filter Chips（根据 projects[].category 自动生成） -->
-        <div id="project-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="按分类筛选项目">
-          <!-- 动态渲染 -->
-        </div>
-      </div>
-
-      <div id="projects-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <!-- 由 SITE_CONFIG.projects 动态渲染 -->
-      </div>
-    </section>
-
-    <hr class="md-divider border-t">
-
-    <!-- 5. 经历与动态 (Timeline) -->
-    <section id="timeline" class="scroll-mt-20 py-14 sm:py-16">
-      <div class="mb-6 flex items-center gap-2.5">
-        <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">history</span>
-        <h2 class="text-2xl font-medium tracking-tight">经历与动态</h2>
-      </div>
-
-      <div class="md-card-outlined md-card-outlined-lg overflow-hidden">
-        <ol id="timeline-list" class="divide-y" style="border-color: var(--md-sys-color-outline-variant);">
-          <!-- 由 SITE_CONFIG.timeline 动态渲染 -->
-        </ol>
-      </div>
-    </section>
-
-    <!-- 6. 联系 (Contact) -->
-    <section id="contact" class="scroll-mt-20 pb-16">
-      <div class="md-card-filled p-6 sm:p-8">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">alternate_email</span>
-          <h2 id="contact-heading" class="text-2xl font-medium tracking-tight">联系</h2>
-        </div>
-
-        <p id="contact-desc" class="mt-3 max-w-2xl text-[15px] leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);"></p>
-
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <div class="inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium"
-               style="border-color: var(--md-sys-color-outline-variant); background-color: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface);">
-            <span class="material-symbols-outlined text-[18px]" style="color: var(--md-sys-color-on-surface-variant);">mail</span>
-            <span id="contact-email-text"></span>
-          </div>
-          <button id="copy-email-btn" type="button" class="md-btn md-btn-tonal md-state">
-            <span class="material-symbols-outlined">content_copy</span>
-            <span>复制邮箱</span>
-          </button>
-        </div>
-
-        <div id="contact-social-buttons" class="mt-5 flex flex-wrap items-center gap-2.5">
-          <!-- 由 SITE_CONFIG.socialLinks 动态渲染 -->
-        </div>
-      </div>
-    </section>
+  <!-- Full-viewport 360-degree spider-web canvas -->
+  <main id="web-viewport" class="web-viewport">
+    <div id="web-stage" class="web-stage">
+      <svg id="web-svg" class="web-svg" viewBox="0 0 2200 1600" aria-hidden="true"></svg>
+      <div id="web-nodes-layer" class="web-nodes-layer"></div>
+    </div>
   </main>
 
-  <!-- =====================================================================
-       页脚 (Footer)
-       ===================================================================== -->
-  <footer class="mx-auto max-w-[1040px] px-4 pb-8 sm:px-6">
-    <hr class="md-divider border-t">
-    <div class="flex flex-col items-start justify-between gap-3 py-6 text-xs sm:flex-row sm:items-center" style="color: var(--md-sys-color-on-surface-variant);">
-      <div class="space-y-1">
-        <p id="footer-copyright"></p>
-        <p id="footer-extra-note" class="hidden"></p>
-      </div>
-      <a href="#home" class="md-state inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-medium" style="color: var(--md-sys-color-primary);">
-        <span>回到顶部</span>
-        <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
-      </a>
+  <!-- Responsive List View alternative -->
+  <section id="list-view" class="list-view" aria-live="polite"></section>
+
+  <!-- Floating bottom MD3 canvas toolbar (auto-hidden in List View) -->
+  <div id="hud-bottom" class="hud-bottom">
+    <div id="canvas-toolbar" class="hud-group" role="toolbar">
+      <button id="zoom-out-btn" type="button" class="hud-btn hud-btn-icon md-state">
+        <span class="material-symbols-outlined">remove</span>
+      </button>
+      <button id="zoom-fit-btn" type="button" class="zoom-readout md-state">100%</button>
+      <button id="zoom-in-btn" type="button" class="hud-btn hud-btn-icon md-state">
+        <span class="material-symbols-outlined">add</span>
+      </button>
+      <span class="hud-divider" aria-hidden="true"></span>
+      <button id="geometry-toggle-btn" type="button" class="hud-btn hud-btn-icon md-state"></button>
+      <button id="silk-toggle-btn" type="button" class="hud-btn hud-btn-icon md-state"></button>
+      <button id="expand-toggle-btn" type="button" class="hud-btn hud-btn-icon md-state"></button>
+      <button id="recenter-btn" type="button" class="hud-btn hud-btn-icon md-state">
+        <span class="material-symbols-outlined">center_focus_strong</span>
+      </button>
     </div>
-  </footer>
+  </div>
 
-  <!-- =====================================================================
-       移动端底部导航栏 (Bottom Navigation Bar · < 768px)
-       ===================================================================== -->
-  <nav aria-label="移动端导航" class="md-bottom-nav fixed bottom-0 left-0 right-0 z-30 flex md:hidden">
-    <a href="#home" data-nav="home" class="md-bottom-nav-item active">
-      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">home</span></span>
-      <span>首页</span>
-    </a>
-    <a href="#about" data-nav="about" class="md-bottom-nav-item">
-      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">person</span></span>
-      <span>关于</span>
-    </a>
-    <a href="#projects" data-nav="projects" class="md-bottom-nav-item">
-      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">folder_open</span></span>
-      <span>项目</span>
-    </a>
-    <a href="#timeline" data-nav="timeline" class="md-bottom-nav-item">
-      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">history</span></span>
-      <span>经历</span>
-    </a>
-    <a href="#contact" data-nav="contact" class="md-bottom-nav-item">
-      <span class="md-bottom-nav-pill"><span class="material-symbols-outlined">mail</span></span>
-      <span>联系</span>
-    </a>
-  </nav>
-
-  <!-- =====================================================================
-       项目详情弹窗 (MD3 Basic Dialog · 28px 圆角)
-       ===================================================================== -->
-  <div id="project-dialog" class="md-dialog-scrim fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-    <div class="md-dialog-surface w-full max-w-lg max-h-[88vh] overflow-y-auto p-6">
-      <div id="dialog-media" class="mb-5 aspect-video w-full overflow-hidden rounded-xl" style="background-color: var(--md-sys-color-surface-container-highest);"></div>
-
-      <div class="mb-2 flex items-center gap-2">
-        <span id="dialog-category" class="md-chip" style="height: 26px; font-size: 0.75rem;"></span>
+  <!-- Accessible MD3 detail dialog -->
+  <div id="detail-dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div class="dialog-badge">
+          <span id="dialog-icon" class="material-symbols-outlined"></span>
+        </div>
+        <div>
+          <p id="dialog-kicker" class="dialog-kicker"></p>
+          <h2 id="dialog-title" class="dialog-title"></h2>
+        </div>
       </div>
-
-      <h3 id="dialog-title" class="text-2xl font-medium" style="color: var(--md-sys-color-on-surface);"></h3>
-      <p id="dialog-detail" class="mt-3 text-[15px] leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);"></p>
-
-      <div id="dialog-tags" class="mt-4 flex flex-wrap gap-2"></div>
-
-      <div class="mt-6 flex flex-wrap items-center justify-end gap-2">
-        <a id="dialog-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="md-btn md-btn-tonal md-state hidden">
-          <span class="material-symbols-outlined">open_in_new</span>
-          <span>访问</span>
+      <p id="dialog-body" class="dialog-body"></p>
+      <div id="dialog-links" class="dialog-links"></div>
+      <div class="dialog-actions">
+        <button id="dialog-close-btn" type="button" class="md-btn md-btn-text md-state"></button>
+        <a id="dialog-primary-link" class="md-btn md-btn-filled md-state" target="_blank" rel="noopener noreferrer">
+          <span id="dialog-primary-link-label"></span>
+          <span class="material-symbols-outlined" style="font-size: 18px;">north_east</span>
         </a>
-        <a id="dialog-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="md-btn md-btn-text md-state hidden">
-          <span class="material-symbols-outlined">code</span>
-          <span>源码</span>
-        </a>
-        <button id="dialog-close-btn" type="button" class="md-btn md-btn-text md-state">关闭</button>
       </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       底部轻提示 (MD3 Snackbar · 4px 圆角)
-       ===================================================================== -->
-  <div id="snackbar" role="status" aria-live="polite"
-       class="md-snackbar fixed bottom-24 left-1/2 z-50 flex min-w-[240px] max-w-[90vw] items-center justify-between gap-4 px-4 py-3 text-sm md:bottom-6">
-    <span id="snackbar-text"></span>
-  </div>
-
-  <!-- =====================================================================
-       配置数据与渲染脚本
-       ===================================================================== -->
   <script>
     /* =====================================================================
-       ====== 在这里填写你的个人内容 ======
-       修改下方 SITE_CONFIG 对象里的字段即可，无需改动 HTML 结构或 CSS。
+       1. SITE_CONFIG — Single Centralized Editable Source of Truth
+       To add a new language: add its locale key under `i18n` and provide
+       translated values inside localized objects (automatic fallback to `en`).
+       To use a custom circular avatar: set `profile.avatarUrl` to a relative
+       or HTTPS image path (for example: "./avatar.png").
        ===================================================================== */
     const SITE_CONFIG = {
-      // 1网页元信息
-      meta: {
-        pageTitle: 'KSSJW | 个人网站',
-        description: '简洁、克制的标准 Material Design 3 个人网站。'
+      defaultLang: 'en',
+      defaultThemeMode: 'system', // 'system' | 'light' | 'dark'
+      defaultGeometry: 'ellipse', // 'ellipse' | 'circle'
+      defaultShowSilk: true,
+
+      /** Supported languages and global UI copy */
+      i18n: {
+        en: {
+          label: 'EN',
+          pageTitle: 'KSSJW · Independent Developer & Tooling Enthusiast',
+          toolbarAria: 'Top navigation controls',
+          canvasToolbarAria: 'Mind-map canvas controls',
+          viewWeb: 'Web',
+          viewList: 'List',
+          themeSystem: 'Auto',
+          themeLight: 'Light',
+          themeDark: 'Dark',
+          zoomIn: 'Zoom in',
+          zoomOut: 'Zoom out',
+          fitView: 'Fit to view',
+          recenter: 'Re-center canvas',
+          toggleSilkOn: 'Hide silk web rings',
+          toggleSilkOff: 'Show silk web rings',
+          toggleGeoCircle: 'Switch to circular web',
+          toggleGeoEllipse: 'Switch to elliptical web',
+          expandAll: 'Expand all branches',
+          collapseAll: 'Collapse all branches',
+          toggleBranch: 'Toggle branch items',
+          profileKicker: 'Profile',
+          close: 'Close',
+          openLink: 'Open link',
+          quickLinks: 'Quick links',
+          footer: '© 2026 KSSJW'
+        },
+        'zh-CN': {
+          label: '中文',
+          pageTitle: 'KSSJW · 独立开发者与工具爱好者',
+          toolbarAria: '顶部控制栏',
+          canvasToolbarAria: '画布工具栏',
+          viewWeb: '蛛网',
+          viewList: '列表',
+          themeSystem: '自动',
+          themeLight: '浅色',
+          themeDark: '深色',
+          zoomIn: '放大',
+          zoomOut: '缩小',
+          fitView: '适应屏幕',
+          recenter: '重新居中',
+          toggleSilkOn: '隐藏蛛网连线',
+          toggleSilkOff: '显示蛛网连线',
+          toggleGeoCircle: '切换为圆形蛛网',
+          toggleGeoEllipse: '切换为椭圆蛛网',
+          expandAll: '展开全部分支',
+          collapseAll: '收起全部分支',
+          toggleBranch: '展开或收起子节点',
+          profileKicker: '个人简介',
+          close: '关闭',
+          openLink: '打开链接',
+          quickLinks: '快捷链接',
+          footer: '© 2026 KSSJW'
+        }
       },
 
-      // 个人基础资料
+      /** Central circular avatar & profile metadata */
       profile: {
-        name: '快乐凤爪王',
-        initials: 'K', // 当 avatarUrl 为空时显示在头像圆形内
-        handle: '@KSSJW',
-        role: '一位普通开发者',
-        bio: '泪水打湿编译器，Mixin 断言 NPE。',
-        // 留空 "" 会自动显示首字母圆形徽标；填写图片相对路径（如 ./avatar.png）或静态直链则显示头像图片
+        name: 'KSSJW',
+        monogram: 'K',
+        // Set a custom image URL here (e.g. "./avatar.png" or an HTTPS URL).
+        // When empty, a warm apricot monogram emblem is rendered cleanly.
         avatarUrl: 'https://avatars.githubusercontent.com/u/165921128?s=128',
-        location: '中国，广西',
-        status: '存活中',
-        email: 'contact@fuseleaf.org'
-      },
-
-      // 首屏按钮
-      heroButtons: {
-        primary: { label: '查看项目', href: '#projects', icon: 'apps' },
-        secondary: { label: '工作室', href: 'https://fuseleaf.org', icon: 'group' },
-        tertiary: { label: '联系我', href: '#contact', icon: 'mail' }
-      },
-
-      // 社交链接（icon 支持 Material Symbols 名称）
-      socialLinks: [
-        { label: 'GitHub', url: 'https://github.com/KSSJW', icon: 'code' },
-        { label: '邮箱', url: 'mailto:contact@fuseleaf.org', icon: 'mail' },
-        { label: '博客（暂无）', url: '#', icon: 'article' },
-        { label: 'RSS / 动态（暂无）', url: '#', icon: 'rss_feed' }
-      ],
-
-      // 关于板块
-      about: {
-        heading: '关于我',
-        paragraphs: [
-          '你好呀！',
-          '如你所见，你成功地看到了这段话。'
-        ],
-        infoItems: [
-          { label: '所在地', value: '中国，广西', icon: 'location_on' },
-          { label: '当前方向', value: '喝水，吃饭，睡大觉', icon: 'explore' },
-          { label: '常用环境', value: 'GNU/Linux, VSCodium', icon: 'terminal' },
-          { label: '目前状态', value: '存活', icon: 'schedule' }
+        role: {
+          en: 'Independent Developer',
+          'zh-CN': '独立开发者'
+        },
+        bio: {
+          en: 'Focused on desktop app development and UI design, with cross-platform experience.',
+          'zh-CN': '专注于桌面应用开发与 UI 设计，兼顾跨平台方案。'
+        },
+        quickLinks: [
+          { label: 'GitHub', href: 'https://github.com/KSSJW' },
+          { label: 'FuseLeaf Studio', href: 'https://fuseleaf.org' }
         ]
       },
 
-      // 技能与工具（可自由增删分组和条目）
-      skills: [
+      /**
+       * 6 balanced primary branches radiating around the full 360-degree web.
+       * Angular sectors are weighted automatically by each branch's leaf count.
+       */
+      branches: [
         {
-          category: '编程语言',
-          items: ['Java', 'Dart', '猫娘语']
+          id: 'about',
+          icon: 'person',
+          defaultExpanded: true,
+          title: { en: 'About', 'zh-CN': '关于' },
+          description: {
+            en: 'Background, daily environment & interests',
+            'zh-CN': '背景、日常环境与兴趣方向'
+          },
+          leaves: [
+            {
+              title: { en: 'Location', 'zh-CN': '归属地' },
+              icon: 'location_on',
+              description: {
+                en: 'China',
+                'zh-CN': '中国'
+              },
+              detail: {
+                en: 'From Guangxi, China. Location private.',
+                'zh-CN': '来自中国广西，当前所在地不公开。'
+              }
+            },
+            {
+              title: { en: 'Development Environment', 'zh-CN': '开发环境' },
+              icon: 'computer',
+              description: {
+                en: 'GNU/Linux, VSCodium',
+                'zh-CN': 'GNU/Linux, VSCodium'
+              },
+              detail: {
+                en: 'Uses an Arch-based Linux workstation for daily engineering, system tuning, and streamlined package build workflows.',
+                'zh-CN': '日常使用 Arch 系 Linux 工作站进行开发、系统调优与轻量化打包构建。'
+              }
+            },
+            {
+              title: { en: 'Favorite Game', 'zh-CN': '喜欢的游戏' },
+              icon: 'sports_esports',
+              description: {
+                en: 'Minecraft',
+                'zh-CN': 'Minecraft'
+              },
+              detail: {
+                en: 'Minecraft is my favorite game. Mostly into survival, technical redstone, scenery, infrastructure, and railway building.',
+                'zh-CN': '最喜欢的游戏是 Minecraft。偏爱生存、生电、风景、基建和铁路建设。'
+              }
+            }
+          ]
         },
         {
-          category: '框架与工具',
-          items: ['Git', 'Flutter']
+          id: 'studio',
+          icon: 'groups',
+          defaultExpanded: true,
+          title: { en: 'Team', 'zh-CN': '团队' },
+          description: {
+            en: 'Studio & shared assets',
+            'zh-CN': '工作室与共享资源'
+          },
+          leaves: [
+            {
+              title: { en: 'FuseLeaf Studio', 'zh-CN': 'FuseLeaf Studio' },
+              icon: 'eco',
+              description: {
+                en: 'Official studio portal',
+                'zh-CN': '工作室官方网站入口'
+              },
+              href: 'https://fuseleaf.org'
+            },
+            {
+              title: { en: 'Asset Reservoir', 'zh-CN': '资源池' },
+              icon: 'water_drop',
+              description: {
+                en: 'Shared static asset repository for the FuseLeaf Studio',
+                'zh-CN': '面向 FuseLeaf Studio 共享的静态资源仓库'
+              },
+              href: 'https://github.com/FuseLeaf/asset-reservoir'
+            }
+          ]
         },
         {
-          category: '其他技能',
-          items: ['文档编写', '界面排版', '静态资源管理', '找茬']
+          id: 'resources',
+          icon: 'inventory_2',
+          defaultExpanded: true,
+          title: { en: 'Resources', 'zh-CN': '资源' },
+          description: {
+            en: 'Personal asset curation & delivery',
+            'zh-CN': '个人素材管理与静态分发'
+          },
+          leaves: [
+            {
+              title: { en: 'Assetarium', 'zh-CN': '资源瓶' },
+              icon: 'science',
+              description: {
+                en: 'Personal static asset repository on GitHub',
+                'zh-CN': '个人 GitHub 静态资源仓库'
+              },
+              href: 'https://github.com/KSSJW/assetarium'
+            },
+            {
+              title: { en: 'Static Delivery', 'zh-CN': '静态分发' },
+              icon: 'cloud_done',
+              description: {
+                en: 'Single-commit snapshots & GitHub Pages delivery',
+                'zh-CN': '单提交快照与 GitHub Pages 分发'
+              },
+              detail: {
+                en: 'Maintains static media with single-commit snapshot workflows to avoid binary history bloat, paired with clean GitHub Pages URLs.',
+                'zh-CN': '采用单提交快照机制避免二进制历史膨胀，并搭配干净稳定的 GitHub Pages 地址对外引用。'
+              }
+            }
+          ]
+        },
+        {
+          id: 'projects',
+          icon: 'apps',
+          defaultExpanded: true,
+          title: { en: 'Projects', 'zh-CN': '项目' },
+          description: {
+            en: 'Public repositories',
+            'zh-CN': '公开仓库'
+          },
+          leaves: [
+            {
+              title: { en: 'Minecart Trains Fork', 'zh-CN': 'Minecart Trains Fork' },
+              icon: 'code',
+              description: {
+                en: 'Reworks and improves minecart transportation, making it more fun and useful as a train system!',
+                'zh-CN': 'Reworks and improves minecart transportation, making it more fun and useful as a train system!'
+              },
+              href: 'https://github.com/FuseLeaf/minecart-trains-fork'
+            },
+            {
+              title: { en: 'Kinetic Minecart', 'zh-CN': 'Kinetic Minecart' },
+              icon: 'code',
+              description: {
+                en: 'Impact damage from high-speed minecarts!',
+                'zh-CN': 'Impact damage from high-speed minecarts!'
+              },
+              href: 'https://github.com/FuseLeaf/kinetic-minecart'
+            }
+          ]
+        },
+        {
+          id: 'contribution',
+          icon: 'handshake',
+          defaultExpanded: true,
+          title: { en: 'Contribution', 'zh-CN': '贡献' },
+          description: {
+            en: 'Community contributions',
+            'zh-CN': '社区贡献'
+          },
+          leaves: [
+            {
+              title: { en: 'HMCL', 'zh-CN': 'HMCL' },
+              icon: 'code',
+              description: {
+                en: 'Issue reporting & UI improvements',
+                'zh-CN': '报告问题与提交 UI 改进代码'
+              },
+              detail: {
+                en: 'Contributes to HMCL by reporting issues and submitting pull requests for UI improvements.',
+                'zh-CN': '参与 HMCL 开源协作，日常报告问题并提交 UI 改进相关的代码。'
+              }
+            },
+            {
+              title: { en: 'XMCL', 'zh-CN': 'XMCL' },
+              icon: 'code',
+              description: {
+                en: 'Documentation localization & translation',
+                'zh-CN': '参与文档本地化翻译'
+              },
+              detail: {
+                en: 'Contributes to XMCL documentation localization and translation to help improve multilingual accessibility.',
+                'zh-CN': '参与 XMCL 文档的本地化与翻译工作，帮助完善多语言阅读体验。'
+              }
+            }
+          ]
+        },
+        {
+          id: 'connect',
+          icon: 'alternate_email',
+          defaultExpanded: true,
+          title: { en: 'Connect', 'zh-CN': '联系' },
+          description: {
+            en: 'Profiles & external destinations',
+            'zh-CN': '个人主页与外部入口'
+          },
+          leaves: [
+            {
+              title: { en: 'GitHub Profile', 'zh-CN': 'GitHub 主页' },
+              icon: 'link',
+              description: {
+                en: 'Follow projects and updates on GitHub',
+                'zh-CN': '在 GitHub 上关注项目与动态'
+              },
+              href: 'https://github.com/KSSJW'
+            },
+            {
+              title: { en: 'FuseLeaf Studio', 'zh-CN': 'FuseLeaf Studio' },
+              icon: 'public',
+              description: {
+                en: 'Visit the FuseLeaf studio website',
+                'zh-CN': '访问 FuseLeaf 工作室官方网站'
+              },
+              href: 'https://fuseleaf.org'
+            }
+          ]
         }
-      ],
-
-      // 项目列表
-      // 提示：上方的分类筛选按钮（Filter Chips）会根据下面每个项目的 `category` 自动去重生成，无需手动维护。
-      // image 留空 "" 时会显示柔和的 tonal 占位横幅与图标；填写 16:9 图片路径或 URL 后会自动展示图片。
-      projects: [
-        {
-          title: 'Minecart Trains Fork',
-          category: 'Minecraft',
-          summary: 'Inspired by the original Minecart Trains by LarsenR. Reworks and improves minecart transportation, making it more fun and useful as a train system!',
-          detail: 'Inspired by the original Minecart Trains by LarsenR. Reworks and improves minecart transportation, making it more fun and useful as a train system!',
-          image: 'https://cdn.jsdelivr.net/gh/KSSJW/assetarium@main/minecart-trains-fork/cover.webp',
-          icon: 'widgets',
-          tags: ['开源', '游戏模组'],
-          repoUrl: 'https://github.com/FuseLeaf/minecart-trains-fork',
-          demoUrl: ''
-        },
-        {
-          title: 'Kinetic Minecart',
-          category: 'Minecraft',
-          summary: 'Impact damage from high-speed minecarts!',
-          detail: 'Impact damage from high-speed minecarts!',
-          image: 'https://cdn.jsdelivr.net/gh/KSSJW/assetarium@main/kinetic-minecart/cover.webp',
-          icon: 'widgets',
-          tags: ['开源', '游戏模组'],
-          repoUrl: 'https://github.com/FuseLeaf/kinetic-minecart',
-          demoUrl: ''
-        }
-      ],
-
-      // 经历 / 动态 / 里程碑
-      timeline: [
-        {
-          period: '2022 — 至今',
-          title: '二向箔标题',
-          subtitle: '二向箔角色组织地点平台',
-          description: '二向箔描述'
-        },
-        {
-          period: '太古宙早期（约35-38亿年前）',
-          title: '地球生命的起源',
-          subtitle: '地球',
-          description: '出现了最早的单细胞生物，这标志着生物学进化的开始。'
-        },
-        {
-          period: 'DateTimeParseException',
-          title: 'SQLException',
-          subtitle: 'ClassNotFoundException',
-          description: 'IllegalArgumentException'
-        }
-      ],
-
-      // 联系板块
-      contact: {
-        heading: '联系',
-        description: '一段简短的联系提示。'
-      },
-
-      // 页脚（extraNote 留空 "" 时自动隐藏）
-      footer: {
-        copyright: '© 2026 KSSJW',
-        extraNote: '暂时没想好许可协议、版权或第三方资源归属说明。'
-      }
+      ]
     };
-    /* ====== 配置区结束，以下为渲染与交互逻辑，一般无需修改 ====== */
 
-    (() => {
-      // 安全校验 URL，仅允许常见安全协议与站内相对路径
-      function sanitizeUrl(raw) {
-        if (!raw || typeof raw !== 'string') return '';
-        const trimmed = raw.trim();
-        if (!trimmed) return '';
-        if (trimmed.startsWith('#') || trimmed.startsWith('./') || trimmed.startsWith('/')) {
-          return trimmed;
+    /* =====================================================================
+       2. Core Constants & Utilities
+       ===================================================================== */
+    const STAGE_W = 2200;
+    const STAGE_H = 1600;
+    const CENTER_X = STAGE_W / 2;
+    const CENTER_Y = STAGE_H / 2;
+    const HUB_RADIUS = 88;
+    const STORAGE_KEYS = {
+      theme: 'kssjw-theme-mode',
+      lang: 'kssjw-lang',
+      silk: 'kssjw-show-silk',
+      geometry: 'kssjw-geometry'
+    };
+
+    /** Allow only http(s), mailto, relative paths, or hash links. */
+    function sanitizeUrl(raw) {
+      if (!raw || typeof raw !== 'string') return '';
+      const trimmed = raw.trim();
+      if (!trimmed) return '';
+      if (trimmed.startsWith('./') || trimmed.startsWith('/') || trimmed.startsWith('#')) {
+        return trimmed;
+      }
+      try {
+        const parsed = new URL(trimmed, window.location.href);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:') {
+          return parsed.href;
         }
-        try {
-          const parsed = new URL(trimmed, window.location.href);
-          if (['http:', 'https:', 'mailto:'].includes(parsed.protocol)) {
-            return trimmed;
-          }
-        } catch (e) {
-          return '';
-        }
+      } catch (err) {
         return '';
       }
+      return '';
+    }
 
-      // 创建元素辅助函数（统一使用 textContent，避免注入风险）
-      function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined && text !== null) node.textContent = String(text);
-        return node;
-      }
+    function isExternalUrl(url) {
+      return /^https?:\/\//i.test(url);
+    }
 
-      // 创建图标（支持 GitHub 矢量图标与 Material Symbols）
-      function createIcon(iconName, extraClass = '') {
-        if (iconName === 'github') {
-          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('fill', 'currentColor');
-          svg.setAttribute('aria-hidden', 'true');
-          svg.className = `h-[18px] w-[18px] shrink-0 ${extraClass}`;
-          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          path.setAttribute('d', 'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z');
-          svg.appendChild(path);
-          return svg;
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function iconEl(name, extraClass) {
+      return el('span', extraClass ? `material-symbols-outlined ${extraClass}` : 'material-symbols-outlined', name);
+    }
+
+    /* =====================================================================
+       3. State (Language, Theme, View, Geometry, Expanded Branches)
+       ===================================================================== */
+    let currentLang = SITE_CONFIG.defaultLang;
+    let themeMode = SITE_CONFIG.defaultThemeMode;
+    let viewMode = 'web'; // 'web' | 'list'
+    let geometryMode = SITE_CONFIG.defaultGeometry;
+    let showSilk = SITE_CONFIG.defaultShowSilk;
+    let hoveredBranchId = null;
+    let lastDialogTrigger = null;
+
+    const expandedMap = new Map();
+    SITE_CONFIG.branches.forEach((b) => {
+      expandedMap.set(b.id, Boolean(b.defaultExpanded));
+    });
+
+    // Camera state for pan & zoom viewport
+    let camX = 0;
+    let camY = 0;
+    let camZoom = 1;
+
+    // Last computed layout positions for redrawing SVG during transitions
+    let layoutData = {
+      ring1: { rx: 320, ry: 250 },
+      ring2: { rx: 560, ry: 440 },
+      branchPos: new Map(),
+      leafPos: new Map()
+    };
+
+    function tUI() {
+      return SITE_CONFIG.i18n[currentLang] || SITE_CONFIG.i18n.en;
+    }
+
+    function tField(val) {
+      if (typeof val === 'string') return val;
+      if (!val || typeof val !== 'object') return '';
+      return val[currentLang] || val.en || Object.values(val)[0] || '';
+    }
+
+    /* =====================================================================
+       4. Theme Manager (Auto / Light / Dark + live system listener)
+       ===================================================================== */
+    const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function loadPreferences() {
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          themeMode = savedTheme;
         }
-        return el('span', `material-symbols-outlined ${extraClass}`, iconName || 'link');
-      }
-
-      // 构建项目媒体区域（有图片 URL 时渲染 <img>，否则渲染 calm tonal 占位横幅）
-      function buildProjectMedia(project, isDialog = false) {
-        const wrapper = el('div', isDialog
-          ? 'w-full h-full flex items-center justify-center overflow-hidden'
-          : 'aspect-video w-full flex items-center justify-center overflow-hidden border-b');
-        if (!isDialog) {
-          wrapper.style.borderColor = 'var(--md-sys-color-outline-variant)';
-          wrapper.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+        const savedLang = localStorage.getItem(STORAGE_KEYS.lang);
+        if (savedLang && SITE_CONFIG.i18n[savedLang]) {
+          currentLang = savedLang;
         }
-        const safeImg = sanitizeUrl(project.image);
-        if (safeImg) {
-          const img = document.createElement('img');
-          img.src = safeImg;
-          img.alt = project.title || '项目预览图';
-          img.className = 'h-full w-full object-cover';
-          img.onerror = () => {
-            wrapper.textContent = '';
-            const fallbackIcon = el('span', 'material-symbols-outlined', project.icon || 'image');
-            fallbackIcon.style.fontSize = '40px';
-            fallbackIcon.style.color = 'var(--md-sys-color-on-surface-variant)';
-            wrapper.appendChild(fallbackIcon);
-          };
-          wrapper.appendChild(img);
+        const savedSilk = localStorage.getItem(STORAGE_KEYS.silk);
+        if (savedSilk === 'true' || savedSilk === 'false') {
+          showSilk = savedSilk === 'true';
+        }
+        const savedGeo = localStorage.getItem(STORAGE_KEYS.geometry);
+        if (savedGeo === 'ellipse' || savedGeo === 'circle') {
+          geometryMode = savedGeo;
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function applyTheme(mode) {
+      themeMode = mode;
+      const resolved = mode === 'system' ? (darkMedia.matches ? 'dark' : 'light') : mode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      try {
+        if (mode === 'system') {
+          localStorage.removeItem(STORAGE_KEYS.theme);
         } else {
-          const icon = el('span', 'material-symbols-outlined', project.icon || 'widgets');
-          icon.style.fontSize = isDialog ? '48px' : '40px';
-          icon.style.color = 'var(--md-sys-color-on-surface-variant)';
-          icon.style.opacity = '0.75';
-          wrapper.appendChild(icon);
+          localStorage.setItem(STORAGE_KEYS.theme, mode);
         }
-        return wrapper;
+      } catch (err) {
+        // Ignore storage errors
       }
+      renderTopHUD();
+    }
 
-      // ---------------------------------------------------------
-      // 1. 浅深色主题切换（记忆在 localStorage，默认跟随系统）
-      // ---------------------------------------------------------
-      const htmlEl = document.documentElement;
-      const themeToggleBtn = document.getElementById('theme-toggle');
-      const themeToggleIcon = document.getElementById('theme-toggle-icon');
-
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        htmlEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
-        themeToggleBtn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+    darkMedia.addEventListener('change', (e) => {
+      if (themeMode === 'system') {
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
       }
+    });
 
-      let storedTheme = null;
-      try { storedTheme = localStorage.getItem('md3-template-theme'); } catch (e) {}
-      const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(storedTheme || (systemDark ? 'dark' : 'light'));
+    /* =====================================================================
+       5. DOM Node Creation (Central Avatar, Ring 1 Branches, Ring 2 Leaves)
+       ===================================================================== */
+    const webNodesLayer = document.getElementById('web-nodes-layer');
+    const webSvg = document.getElementById('web-svg');
+    const webStage = document.getElementById('web-stage');
+    const webViewport = document.getElementById('web-viewport');
+    const listViewEl = document.getElementById('list-view');
 
-      themeToggleBtn.addEventListener('click', () => {
-        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        try { localStorage.setItem('md3-template-theme', next); } catch (e) {}
-      });
+    function buildAvatarButton(sizeClass) {
+      const btn = el('button', `avatar-btn md-state ${sizeClass || ''}`);
+      btn.type = 'button';
+      btn.setAttribute('aria-label', tUI().profileKicker);
 
-      // ---------------------------------------------------------
-      // 2. Snackbar 轻提示与兼容 iFrame 的复制函数
-      // ---------------------------------------------------------
-      const snackbar = document.getElementById('snackbar');
-      const snackbarText = document.getElementById('snackbar-text');
-      let snackbarTimer = null;
-
-      function showSnackbar(message) {
-        snackbarText.textContent = message;
-        snackbar.classList.add('show');
-        clearTimeout(snackbarTimer);
-        snackbarTimer = setTimeout(() => {
-          snackbar.classList.remove('show');
-        }, 2800);
-      }
-
-      function copyToClipboard(text, successMsg) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (ok) {
-            showSnackbar(successMsg);
-          } else {
-            showSnackbar('复制失败，请手动复制：' + text);
-          }
-        } catch (err) {
-          showSnackbar('复制失败，请手动复制：' + text);
-        }
-      }
-
-      // ---------------------------------------------------------
-      // 3. 渲染页面内容（全部读取自 SITE_CONFIG）
-      // ---------------------------------------------------------
-      document.title = SITE_CONFIG.meta.pageTitle || '个人网站';
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && SITE_CONFIG.meta.description) {
-        metaDesc.setAttribute('content', SITE_CONFIG.meta.description);
-      }
-
-      // 顶部品牌与 Hero
-      document.getElementById('nav-brand-name').textContent = SITE_CONFIG.profile.name;
-      document.getElementById('nav-brand-dot').textContent = SITE_CONFIG.profile.initials || 'N';
-      document.getElementById('hero-name').textContent = SITE_CONFIG.profile.name;
-      document.getElementById('hero-handle').textContent = SITE_CONFIG.profile.handle || '';
-      document.getElementById('hero-role').textContent = SITE_CONFIG.profile.role || '';
-      document.getElementById('hero-bio').textContent = SITE_CONFIG.profile.bio || '';
-
-      const heroAvatar = document.getElementById('hero-avatar');
       const safeAvatar = sanitizeUrl(SITE_CONFIG.profile.avatarUrl);
-      heroAvatar.textContent = '';
       if (safeAvatar) {
-        const avatarImg = document.createElement('img');
-        avatarImg.src = safeAvatar;
-        avatarImg.alt = SITE_CONFIG.profile.name + ' 的头像';
-        avatarImg.className = 'h-full w-full object-cover';
-        avatarImg.onerror = () => {
-          heroAvatar.textContent = SITE_CONFIG.profile.initials || 'N';
+        const img = document.createElement('img');
+        img.src = safeAvatar;
+        img.alt = SITE_CONFIG.profile.name;
+        img.className = 'avatar-img';
+        img.onerror = () => {
+          btn.textContent = '';
+          btn.appendChild(el('span', 'avatar-monogram', SITE_CONFIG.profile.monogram));
         };
-        heroAvatar.appendChild(avatarImg);
+        btn.appendChild(img);
       } else {
-        heroAvatar.textContent = SITE_CONFIG.profile.initials || 'N';
+        btn.appendChild(el('span', 'avatar-monogram', SITE_CONFIG.profile.monogram));
       }
 
-      const btnPrimary = document.getElementById('hero-btn-primary');
-      btnPrimary.href = sanitizeUrl(SITE_CONFIG.heroButtons.primary.href) || '#projects';
-      document.getElementById('hero-btn-primary-text').textContent = SITE_CONFIG.heroButtons.primary.label;
-      btnPrimary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.primary.icon || '1';
+      btn.addEventListener('click', () => openProfileDialog(btn));
+      return btn;
+    }
 
-      const btnSecondary = document.getElementById('hero-btn-secondary');
-      btnSecondary.href = sanitizeUrl(SITE_CONFIG.heroButtons.secondary.href) || '#contact';
-      document.getElementById('hero-btn-secondary-text').textContent = SITE_CONFIG.heroButtons.secondary.label;
-      btnSecondary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.secondary.icon || '2';
-      btnSecondary.target = '_blank';
-      btnSecondary.rel = 'noopener noreferrer';
+    function createLeafCard(branch, leaf) {
+      const safeUrl = sanitizeUrl(leaf.href);
+      const isExt = safeUrl && isExternalUrl(safeUrl);
+      const card = el(safeUrl ? 'a' : 'button', 'leaf-card md-state');
 
-      const btnTertiary = document.getElementById('hero-btn-tertiary');
-      btnTertiary.href = sanitizeUrl(SITE_CONFIG.heroButtons.secondary.href) || '#contact';
-      document.getElementById('hero-btn-tertiary-text').textContent = SITE_CONFIG.heroButtons.tertiary.label;
-      btnTertiary.querySelector('.material-symbols-outlined').textContent = SITE_CONFIG.heroButtons.tertiary.icon || '3';
-
-      // 社交链接（Hero 栏 & Contact 栏）
-      const heroSocials = document.getElementById('hero-socials');
-      const contactSocials = document.getElementById('contact-social-buttons');
-      (SITE_CONFIG.socialLinks || []).forEach(item => {
-        const url = sanitizeUrl(item.url);
-        if (!url) return;
-
-        // Hero 简洁图标文字链接
-        const link = el('a', 'md-state inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium');
-        link.href = url;
-        link.style.color = 'var(--md-sys-color-on-surface-variant)';
-        if (url.startsWith('http')) {
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
+      if (safeUrl) {
+        card.href = safeUrl;
+        if (isExt) {
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
         }
-        link.appendChild(createIcon(item.icon));
-        link.appendChild(el('span', '', item.label));
-        heroSocials.appendChild(link);
-
-        // Contact Outlined 按钮
-        const cBtn = el('a', 'md-btn md-btn-outlined md-state');
-        cBtn.href = url;
-        if (url.startsWith('http')) {
-          cBtn.target = '_blank';
-          cBtn.rel = 'noopener noreferrer';
-        }
-        cBtn.appendChild(createIcon(item.icon));
-        cBtn.appendChild(el('span', '', item.label));
-        contactSocials.appendChild(cBtn);
-      });
-
-      // About 板块
-      document.getElementById('about-heading').textContent = SITE_CONFIG.about.heading || '关于我';
-      const aboutParas = document.getElementById('about-paragraphs');
-      (SITE_CONFIG.about.paragraphs || []).forEach(text => {
-        aboutParas.appendChild(el('p', '', text));
-      });
-
-      const infoList = document.getElementById('about-info-list');
-      (SITE_CONFIG.about.infoItems || []).forEach(item => {
-        const li = el('li', 'flex items-center gap-3.5 px-5 py-4');
-        li.style.borderColor = 'var(--md-sys-color-outline-variant)';
-        const iconWrap = el('span', 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full');
-        iconWrap.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
-        iconWrap.style.color = 'var(--md-sys-color-on-surface-variant)';
-        iconWrap.appendChild(el('span', 'material-symbols-outlined', item.icon || 'info'));
-        const textWrap = el('div', 'min-w-0');
-        const label = el('div', 'text-xs font-medium', item.label);
-        label.style.color = 'var(--md-sys-color-on-surface-variant)';
-        const val = el('div', 'text-sm font-medium break-words', item.value);
-        val.style.color = 'var(--md-sys-color-on-surface)';
-        textWrap.appendChild(label);
-        textWrap.appendChild(val);
-        li.appendChild(iconWrap);
-        li.appendChild(textWrap);
-        infoList.appendChild(li);
-      });
-
-      // Skills 板块
-      const skillsContainer = document.getElementById('skills-container');
-      (SITE_CONFIG.skills || []).forEach(group => {
-        const block = el('div');
-        const heading = el('h3', 'mb-3 text-sm font-medium', group.category);
-        heading.style.color = 'var(--md-sys-color-on-surface-variant)';
-        const chipRow = el('div', 'flex flex-wrap gap-2');
-        (group.items || []).forEach(skill => {
-          chipRow.appendChild(el('span', 'md-chip', skill));
-        });
-        block.appendChild(heading);
-        block.appendChild(chipRow);
-        skillsContainer.appendChild(block);
-      });
-
-      // Projects 板块与自动筛选
-      const projectFilters = document.getElementById('project-filters');
-      const projectsGrid = document.getElementById('projects-grid');
-      const projects = SITE_CONFIG.projects || [];
-      const categories = ['全部', ...Array.from(new Set(projects.map(p => p.category).filter(Boolean)))];
-      let activeCategory = '全部';
-
-      function renderFilterChips() {
-        projectFilters.textContent = '';
-        categories.forEach(cat => {
-          const isSelected = cat === activeCategory;
-          const btn = el('button', `md-chip md-filter-chip md-state${isSelected ? ' selected' : ''}`);
-          btn.type = 'button';
-          btn.setAttribute('aria-pressed', String(isSelected));
-          if (isSelected) {
-            const check = el('span', 'material-symbols-outlined text-[16px]', 'check');
-            btn.appendChild(check);
-          }
-          btn.appendChild(el('span', '', cat));
-          btn.addEventListener('click', () => {
-            activeCategory = cat;
-            renderFilterChips();
-            renderProjects();
-          });
-          projectFilters.appendChild(btn);
+      } else {
+        card.type = 'button';
+        card.addEventListener('click', () => {
+          openDetailDialog({
+            kicker: tField(branch.title),
+            title: tField(leaf.title),
+            body: tField(leaf.detail || leaf.description),
+            icon: leaf.icon || branch.icon,
+            primaryUrl: '',
+            links: []
+          }, card);
         });
       }
 
-      function renderProjects() {
-        projectsGrid.textContent = '';
-        const visible = activeCategory === '全部'
-          ? projects
-          : projects.filter(p => p.category === activeCategory);
+      const iconBox = el('span', 'leaf-icon-box');
+      iconBox.appendChild(iconEl(leaf.icon || 'arrow_right'));
 
-        if (visible.length === 0) {
-          const empty = el('p', 'col-span-full py-10 text-center text-sm', '该分类下暂无项目。');
-          empty.style.color = 'var(--md-sys-color-on-surface-variant)';
-          projectsGrid.appendChild(empty);
-          return;
+      const body = el('div', 'leaf-body');
+      const head = el('div', 'leaf-head');
+      head.appendChild(el('span', 'leaf-title', tField(leaf.title)));
+      if (isExt) {
+        head.appendChild(iconEl('north_east', 'leaf-ext'));
+      }
+      body.appendChild(head);
+      body.appendChild(el('p', 'leaf-desc', tField(leaf.description)));
+
+      card.appendChild(iconBox);
+      card.appendChild(body);
+      return card;
+    }
+
+    function bindHoverHighlight(targetEl, branchId) {
+      targetEl.addEventListener('mouseenter', () => setHighlight(branchId));
+      targetEl.addEventListener('mouseleave', () => setHighlight(null));
+      targetEl.addEventListener('focusin', () => setHighlight(branchId));
+      targetEl.addEventListener('focusout', (e) => {
+        if (!targetEl.contains(e.relatedTarget)) {
+          setHighlight(null);
         }
+      });
+    }
 
-        visible.forEach(project => {
-          const card = el('article', 'md-card-outlined md-card-interactive flex flex-col overflow-hidden cursor-pointer');
-          card.setAttribute('tabindex', '0');
-          card.setAttribute('role', 'button');
-          card.setAttribute('aria-label', `查看 ${project.title} 详情`);
+    function setHighlight(branchId) {
+      hoveredBranchId = branchId;
+      document.querySelectorAll('.node-anchor[data-branch-id]').forEach((anchor) => {
+        const isMatch = branchId && anchor.dataset.branchId === branchId;
+        anchor.classList.toggle('is-highlighted', Boolean(isMatch));
+        anchor.classList.toggle('is-dimmed', Boolean(branchId && !isMatch));
+      });
+      webSvg.querySelectorAll('[data-branch-id]').forEach((svgNode) => {
+        const isMatch = branchId && svgNode.dataset.branchId === branchId;
+        svgNode.classList.toggle('is-highlighted', Boolean(isMatch));
+        svgNode.classList.toggle('is-dimmed', Boolean(branchId && !isMatch));
+      });
+    }
 
-          // 媒体区
-          card.appendChild(buildProjectMedia(project, false));
+    function renderWebNodes() {
+      webNodesLayer.textContent = '';
 
-          // 内容区
-          const body = el('div', 'flex flex-1 flex-col p-5');
-          const titleRow = el('div', 'flex items-start justify-between gap-2');
-          const title = el('h3', 'text-lg font-medium', project.title);
-          title.style.color = 'var(--md-sys-color-on-surface)';
-          titleRow.appendChild(title);
-          if (project.category) {
-            const badge = el('span', 'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium', project.category);
-            badge.style.backgroundColor = 'var(--md-sys-color-surface-container-high)';
-            badge.style.color = 'var(--md-sys-color-on-surface-variant)';
-            titleRow.appendChild(badge);
+      // Central Circular Avatar Hub
+      const hub = el('div', 'center-hub');
+      const orbitWrap = el('div', 'avatar-orbit-wrap');
+      orbitWrap.appendChild(el('span', 'avatar-halo-outer'));
+      orbitWrap.appendChild(el('span', 'avatar-halo-pulse'));
+      orbitWrap.appendChild(buildAvatarButton(''));
+
+      const hubPill = el('button', 'hub-pill md-state');
+      hubPill.type = 'button';
+      hubPill.appendChild(el('p', 'hub-name', SITE_CONFIG.profile.name));
+      hubPill.appendChild(el('p', 'hub-role', tField(SITE_CONFIG.profile.role)));
+      hubPill.addEventListener('click', () => openProfileDialog(hubPill));
+
+      hub.appendChild(orbitWrap);
+      hub.appendChild(hubPill);
+      webNodesLayer.appendChild(hub);
+
+      // Ring 1 primary branches & Ring 2 secondary leaves
+      SITE_CONFIG.branches.forEach((branch) => {
+        const isExpanded = Boolean(expandedMap.get(branch.id));
+
+        const branchAnchor = el('div', 'node-anchor branch-anchor');
+        branchAnchor.dataset.branchId = branch.id;
+        branchAnchor.dataset.kind = 'branch';
+
+        const branchCard = el('div', 'branch-card');
+        const mainBtn = el('button', 'branch-main-btn');
+        mainBtn.type = 'button';
+        const badge = el('span', 'branch-icon-badge');
+        badge.appendChild(iconEl(branch.icon));
+
+        const text = el('div', 'branch-text');
+        text.appendChild(el('h2', 'branch-title', tField(branch.title)));
+        text.appendChild(el('p', 'branch-desc', tField(branch.description)));
+
+        mainBtn.appendChild(badge);
+        mainBtn.appendChild(text);
+        mainBtn.addEventListener('click', () => {
+          const quickLinks = branch.leaves
+            .filter((lf) => Boolean(sanitizeUrl(lf.href)))
+            .map((lf) => ({ label: tField(lf.title), href: lf.href }));
+
+          openDetailDialog({
+            kicker: SITE_CONFIG.profile.name,
+            title: tField(branch.title),
+            body: tField(branch.description),
+            icon: branch.icon,
+            primaryUrl: '',
+            links: quickLinks
+          }, mainBtn);
+        });
+
+        const toggleChip = el('button', 'branch-toggle-chip md-state');
+        toggleChip.type = 'button';
+        toggleChip.setAttribute('aria-expanded', String(isExpanded));
+        toggleChip.setAttribute('aria-label', tUI().toggleBranch);
+        toggleChip.appendChild(el('span', '', String(branch.leaves.length)));
+        toggleChip.appendChild(iconEl(isExpanded ? 'expand_less' : 'expand_more'));
+        toggleChip.querySelector('.material-symbols-outlined').style.fontSize = '15px';
+        toggleChip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          expandedMap.set(branch.id, !expandedMap.get(branch.id));
+          renderAll();
+        });
+
+        branchCard.appendChild(mainBtn);
+        branchCard.appendChild(toggleChip);
+        branchAnchor.appendChild(branchCard);
+        bindHoverHighlight(branchAnchor, branch.id);
+        webNodesLayer.appendChild(branchAnchor);
+
+        branch.leaves.forEach((leaf, leafIndex) => {
+          const leafAnchor = el('div', `node-anchor leaf-anchor${isExpanded ? '' : ' is-collapsed'}`);
+          leafAnchor.dataset.branchId = branch.id;
+          leafAnchor.dataset.leafKey = `${branch.id}:${leafIndex}`;
+          leafAnchor.dataset.kind = 'leaf';
+          leafAnchor.appendChild(createLeafCard(branch, leaf));
+          bindHoverHighlight(leafAnchor, branch.id);
+          webNodesLayer.appendChild(leafAnchor);
+        });
+      });
+    }
+
+    /* =====================================================================
+       6. TRUE 360-Degree Weighted Polar Layout + Collision Relaxation
+       ===================================================================== */
+    function computeAndApplyWebLayout() {
+      const branches = SITE_CONFIG.branches;
+      const totalLeaves = branches.reduce((sum, b) => sum + Math.max(1, b.leaves.length), 0);
+
+      // Orbit radii: elliptical by default for widescreen screens, circular if toggled
+      const isEllipse = geometryMode === 'ellipse';
+      const r1x = isEllipse ? 335 : 300;
+      const r1y = isEllipse ? 260 : 300;
+      const r2x = isEllipse ? 610 : 540;
+      const r2y = isEllipse ? 455 : 540;
+
+      layoutData.ring1 = { rx: r1x, ry: r1y };
+      layoutData.ring2 = { rx: r2x, ry: r2y };
+      layoutData.branchPos.clear();
+      layoutData.leafPos.clear();
+
+      // Start at top-right (-110 deg) so the 6 primary branches frame the avatar symmetrically
+      let cursorAngle = -Math.PI * 0.62;
+      const nodesForRelax = [];
+
+      // Measure actual rendered card boxes
+      const branchEls = new Map();
+      const leafEls = new Map();
+      document.querySelectorAll('.branch-anchor').forEach((node) => {
+        branchEls.set(node.dataset.branchId, node);
+      });
+      document.querySelectorAll('.leaf-anchor').forEach((node) => {
+        leafEls.set(node.dataset.leafKey, node);
+      });
+
+      branches.forEach((branch) => {
+        const weight = Math.max(1, branch.leaves.length);
+        const sectorAngle = (weight / totalLeaves) * Math.PI * 2;
+        const midAngle = cursorAngle + sectorAngle / 2;
+
+        // Place Ring 1 primary branch on inner orbit
+        const bx = CENTER_X + Math.cos(midAngle) * r1x;
+        const by = CENTER_Y + Math.sin(midAngle) * r1y;
+
+        const bNode = branchEls.get(branch.id);
+        const bW = bNode ? bNode.offsetWidth || 214 : 214;
+        const bH = bNode ? bNode.offsetHeight || 78 : 78;
+
+        const bObj = {
+          key: `b:${branch.id}`,
+          branchId: branch.id,
+          kind: 'branch',
+          x: bx,
+          y: by,
+          w: bW,
+          h: bH,
+          angle: midAngle
+        };
+        layoutData.branchPos.set(branch.id, bObj);
+        nodesForRelax.push(bObj);
+
+        // Place Ring 2 leaves fanning across the allocated sector
+        const isExpanded = Boolean(expandedMap.get(branch.id));
+        const leafCount = branch.leaves.length;
+        const usableSpan = sectorAngle * (leafCount >= 3 ? 0.84 : 0.64);
+        const startLeafAngle = midAngle - usableSpan / 2;
+
+        branch.leaves.forEach((_, idx) => {
+          const leafKey = `${branch.id}:${idx}`;
+          const lNode = leafEls.get(leafKey);
+          const lW = lNode ? lNode.offsetWidth || 192 : 192;
+          const lH = lNode ? lNode.offsetHeight || 68 : 68;
+
+          const angle = leafCount === 1
+            ? midAngle
+            : startLeafAngle + (usableSpan * idx) / (leafCount - 1);
+
+          // Subtle radial stagger when a branch has 3+ leaves for organic orb-web feel
+          const stagger = (leafCount >= 3 && idx === 1) ? 1.07 : 1.0;
+          const lx = CENTER_X + Math.cos(angle) * r2x * stagger;
+          const ly = CENTER_Y + Math.sin(angle) * r2y * stagger;
+
+          const lObj = {
+            key: leafKey,
+            branchId: branch.id,
+            kind: 'leaf',
+            x: isExpanded ? lx : bx,
+            y: isExpanded ? ly : by,
+            w: lW,
+            h: lH,
+            angle,
+            visible: isExpanded
+          };
+          layoutData.leafPos.set(leafKey, lObj);
+          if (isExpanded) {
+            nodesForRelax.push(lObj);
           }
-          body.appendChild(titleRow);
+        });
 
-          const summary = el('p', 'mt-2 text-sm leading-relaxed flex-1', project.summary);
-          summary.style.color = 'var(--md-sys-color-on-surface-variant)';
-          body.appendChild(summary);
+        cursorAngle += sectorAngle;
+      });
 
-          if (Array.isArray(project.tags) && project.tags.length > 0) {
-            const tagsWrap = el('div', 'mt-3 flex flex-wrap gap-1.5');
-            project.tags.forEach(tag => {
-              const t = el('span', 'rounded px-2 py-0.5 text-xs', tag);
-              t.style.backgroundColor = 'var(--md-sys-color-surface-container)';
-              t.style.color = 'var(--md-sys-color-on-surface-variant)';
-              tagsWrap.appendChild(t);
-            });
-            body.appendChild(tagsWrap);
+      // Fixed obstacle representing central circular avatar + name/role pill
+      const centerObstacle = { x: CENTER_X, y: CENTER_Y + 14, w: 230, h: 245, fixed: true };
+
+      // Iterative bounding-box collision relaxation pass (~22px breathing room)
+      const MARGIN = 22;
+      for (let iter = 0; iter < 42; iter += 1) {
+        let moved = false;
+
+        for (let i = 0; i < nodesForRelax.length; i += 1) {
+          const a = nodesForRelax[i];
+
+          // Push away from central avatar hub if too close
+          const cdx = a.x - centerObstacle.x;
+          const cdy = a.y - centerObstacle.y;
+          const coverX = (a.w + centerObstacle.w) / 2 + MARGIN - Math.abs(cdx);
+          const coverY = (a.h + centerObstacle.h) / 2 + MARGIN - Math.abs(cdy);
+          if (coverX > 0 && coverY > 0) {
+            const dist = Math.hypot(cdx, cdy) || 1;
+            a.x += (cdx / dist) * 6;
+            a.y += (cdy / dist) * 6;
+            moved = true;
           }
 
-          // 卡片底部操作区
-          const actions = el('div', 'mt-4 flex flex-wrap items-center justify-end gap-1 pt-2');
-          const detailBtn = el('button', 'md-btn md-btn-text md-state', '详情');
-          detailBtn.type = 'button';
-          detailBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openDialog(project);
-          });
-          actions.appendChild(detailBtn);
+          for (let j = i + 1; j < nodesForRelax.length; j += 1) {
+            const b = nodesForRelax[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const overlapX = (a.w + b.w) / 2 + MARGIN - Math.abs(dx);
+            const overlapY = (a.h + b.h) / 2 + MARGIN - Math.abs(dy);
 
-          const repoUrl = sanitizeUrl(project.repoUrl);
-          if (repoUrl) {
-            const repoLink = el('a', 'md-btn md-btn-text md-state', '源码');
-            repoLink.href = repoUrl;
-            repoLink.target = '_blank';
-            repoLink.rel = 'noopener noreferrer';
-            repoLink.addEventListener('click', (e) => e.stopPropagation());
-            actions.appendChild(repoLink);
-          }
-
-          const demoUrl = sanitizeUrl(project.demoUrl);
-          if (demoUrl) {
-            const demoLink = el('a', 'md-btn md-btn-tonal md-state', '访问');
-            demoLink.href = demoUrl;
-            demoLink.target = '_blank';
-            demoLink.rel = 'noopener noreferrer';
-            demoLink.addEventListener('click', (e) => e.stopPropagation());
-            actions.appendChild(demoLink);
-          }
-
-          body.appendChild(actions);
-          card.appendChild(body);
-
-          card.addEventListener('click', () => openDialog(project));
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openDialog(project);
+            if (overlapX > 0 && overlapY > 0) {
+              const pushWeightA = a.kind === 'branch' ? 0.35 : 0.65;
+              const pushWeightB = b.kind === 'branch' ? 0.35 : 0.65;
+              const sumW = pushWeightA + pushWeightB;
+              if (overlapX < overlapY) {
+                const sign = dx === 0 ? (i % 2 === 0 ? 1 : -1) : Math.sign(dx);
+                a.x -= sign * overlapX * (pushWeightA / sumW);
+                b.x += sign * overlapX * (pushWeightB / sumW);
+              } else {
+                const sign = dy === 0 ? (j % 2 === 0 ? 1 : -1) : Math.sign(dy);
+                a.y -= sign * overlapY * (pushWeightA / sumW);
+                b.y += sign * overlapY * (pushWeightB / sumW);
+              }
+              moved = true;
             }
-          });
-
-          projectsGrid.appendChild(card);
-        });
-      }
-
-      renderFilterChips();
-      renderProjects();
-
-      // Timeline 板块
-      const timelineList = document.getElementById('timeline-list');
-      (SITE_CONFIG.timeline || []).forEach(entry => {
-        const li = el('li', 'grid grid-cols-1 gap-2 px-5 py-5 sm:grid-cols-12 sm:gap-4 sm:px-6');
-        li.style.borderColor = 'var(--md-sys-color-outline-variant)';
-
-        const period = el('div', 'text-xs font-medium pt-1 sm:col-span-3', entry.period);
-        period.style.color = 'var(--md-sys-color-on-surface-variant)';
-
-        const content = el('div', 'sm:col-span-9');
-        const title = el('h3', 'text-base font-medium', entry.title);
-        title.style.color = 'var(--md-sys-color-on-surface)';
-        content.appendChild(title);
-
-        if (entry.subtitle) {
-          const sub = el('div', 'mt-0.5 text-sm', entry.subtitle);
-          sub.style.color = 'var(--md-sys-color-primary)';
-          content.appendChild(sub);
-        }
-
-        if (entry.description) {
-          const desc = el('p', 'mt-2 text-sm leading-relaxed', entry.description);
-          desc.style.color = 'var(--md-sys-color-on-surface-variant)';
-          content.appendChild(desc);
-        }
-
-        li.appendChild(period);
-        li.appendChild(content);
-        timelineList.appendChild(li);
-      });
-
-      // Contact 与 Footer
-      document.getElementById('contact-heading').textContent = SITE_CONFIG.contact.heading || '联系';
-      document.getElementById('contact-desc').textContent = SITE_CONFIG.contact.description || '';
-      document.getElementById('contact-email-text').textContent = SITE_CONFIG.profile.email || '';
-      document.getElementById('copy-email-btn').addEventListener('click', () => {
-        copyToClipboard(SITE_CONFIG.profile.email || '', `已复制邮箱：${SITE_CONFIG.profile.email}`);
-      });
-
-      document.getElementById('footer-copyright').textContent = SITE_CONFIG.footer.copyright || '';
-      const extraNoteEl = document.getElementById('footer-extra-note');
-      if (SITE_CONFIG.footer.extraNote && SITE_CONFIG.footer.extraNote.trim()) {
-        extraNoteEl.textContent = SITE_CONFIG.footer.extraNote;
-        extraNoteEl.classList.remove('hidden');
-      }
-
-      // ---------------------------------------------------------
-      // 4. 项目详情 MD3 Dialog
-      // ---------------------------------------------------------
-      const dialog = document.getElementById('project-dialog');
-      const dialogMedia = document.getElementById('dialog-media');
-      const dialogCategory = document.getElementById('dialog-category');
-      const dialogTitle = document.getElementById('dialog-title');
-      const dialogDetail = document.getElementById('dialog-detail');
-      const dialogTags = document.getElementById('dialog-tags');
-      const dialogRepoLink = document.getElementById('dialog-repo-link');
-      const dialogDemoLink = document.getElementById('dialog-demo-link');
-      const dialogCloseBtn = document.getElementById('dialog-close-btn');
-      let lastFocusedEl = null;
-
-      function openDialog(project) {
-        lastFocusedEl = document.activeElement;
-        dialogMedia.textContent = '';
-        dialogMedia.appendChild(buildProjectMedia(project, true));
-
-        dialogCategory.textContent = project.category || '';
-        dialogCategory.style.display = project.category ? 'inline-flex' : 'none';
-        dialogTitle.textContent = project.title || '';
-        dialogDetail.textContent = project.detail || project.summary || '';
-
-        dialogTags.textContent = '';
-        (project.tags || []).forEach(tag => {
-          dialogTags.appendChild(el('span', 'md-chip', tag));
-        });
-
-        const repoUrl = sanitizeUrl(project.repoUrl);
-        if (repoUrl) {
-          dialogRepoLink.href = repoUrl;
-          dialogRepoLink.classList.remove('hidden');
-        } else {
-          dialogRepoLink.classList.add('hidden');
-        }
-
-        const demoUrl = sanitizeUrl(project.demoUrl);
-        if (demoUrl) {
-          dialogDemoLink.href = demoUrl;
-          dialogDemoLink.classList.remove('hidden');
-        } else {
-          dialogDemoLink.classList.add('hidden');
-        }
-
-        dialog.classList.add('open');
-        dialogCloseBtn.focus();
-      }
-
-      function closeDialog() {
-        dialog.classList.remove('open');
-        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-          lastFocusedEl.focus();
-        }
-      }
-
-      dialogCloseBtn.addEventListener('click', closeDialog);
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) closeDialog();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && dialog.classList.contains('open')) {
-          closeDialog();
-        }
-      });
-
-      // ---------------------------------------------------------
-      // 5. 滚动监听：Top App Bar 背景过渡 & 导航高亮同步
-      // ---------------------------------------------------------
-      const topAppBar = document.getElementById('top-app-bar');
-      const sectionIds = ['home', 'about', 'projects', 'timeline', 'contact'];
-      const navItems = Array.from(document.querySelectorAll('[data-nav]'));
-
-      function syncOnScroll() {
-        topAppBar.classList.toggle('scrolled', window.scrollY > 12);
-        const scrollPos = window.scrollY + 140;
-        let current = 'home';
-        for (const id of sectionIds) {
-          const sec = document.getElementById(id);
-          if (sec && scrollPos >= sec.offsetTop) {
-            current = id;
           }
         }
-        navItems.forEach(item => {
-          item.classList.toggle('active', item.getAttribute('data-nav') === current);
-        });
+
+        if (!moved) break;
       }
 
-      window.addEventListener('scroll', syncOnScroll, { passive: true });
-      syncOnScroll();
-    })();
+      // Apply relaxed positions to DOM nodes
+      branchEls.forEach((node, id) => {
+        const pos = layoutData.branchPos.get(id);
+        if (pos) {
+          node.style.left = `${pos.x.toFixed(1)}px`;
+          node.style.top = `${pos.y.toFixed(1)}px`;
+        }
+      });
+
+      leafEls.forEach((node, key) => {
+        const pos = layoutData.leafPos.get(key);
+        if (pos) {
+          node.style.left = `${pos.x.toFixed(1)}px`;
+          node.style.top = `${pos.y.toFixed(1)}px`;
+        }
+      });
+
+      drawSpiderWebSVG();
+    }
+
+    /* =====================================================================
+       7. SVG Orb-Weaver Spider-Web Renderer (Rings, Silk Arcs, Spokes)
+       ===================================================================== */
+    function drawSpiderWebSVG() {
+      const ns = 'http://www.w3.org/2000/svg';
+      webSvg.textContent = '';
+
+      const makeEl = (tag, attrs) => {
+        const node = document.createElementNS(ns, tag);
+        Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+        return node;
+      };
+
+      // 1. Concentric dashed orbit rings
+      const { ring1, ring2 } = layoutData;
+      const silkClass = `web-ring${showSilk ? '' : ' is-hidden'}`;
+      webSvg.appendChild(makeEl('ellipse', {
+        cx: CENTER_X, cy: CENTER_Y, rx: ring1.rx, ry: ring1.ry, class: silkClass
+      }));
+      webSvg.appendChild(makeEl('ellipse', {
+        cx: CENTER_X, cy: CENTER_Y, rx: ring2.rx, ry: ring2.ry, class: silkClass
+      }));
+
+      // 2. Ambient inward-curving orb-web silk filaments between adjacent Ring 1 nodes
+      const branchPositions = SITE_CONFIG.branches
+        .map((b) => layoutData.branchPos.get(b.id))
+        .filter(Boolean);
+
+      if (showSilk && branchPositions.length >= 2) {
+        for (let i = 0; i < branchPositions.length; i += 1) {
+          const p1 = branchPositions[i];
+          const p2 = branchPositions[(i + 1) % branchPositions.length];
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+          // Pull control point slightly toward the web center for classic scalloped orb-web arc
+          const cx = mx + (CENTER_X - mx) * 0.24;
+          const cy = my + (CENTER_Y - my) * 0.24;
+          webSvg.appendChild(makeEl('path', {
+            d: `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
+            class: 'web-silk'
+          }));
+        }
+
+        // Outer scalloped silk arcs connecting adjacent visible Ring 2 leaves
+        const visibleLeaves = [];
+        layoutData.leafPos.forEach((lf) => {
+          if (lf.visible) visibleLeaves.push(lf);
+        });
+        visibleLeaves.sort((a, b) => a.angle - b.angle);
+
+        if (visibleLeaves.length >= 3) {
+          for (let i = 0; i < visibleLeaves.length; i += 1) {
+            const p1 = visibleLeaves[i];
+            const p2 = visibleLeaves[(i + 1) % visibleLeaves.length];
+            const mx = (p1.x + p2.x) / 2;
+            const my = (p1.y + p2.y) / 2;
+            const cx = mx + (CENTER_X - mx) * 0.16;
+            const cy = my + (CENTER_Y - my) * 0.16;
+            webSvg.appendChild(makeEl('path', {
+              d: `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
+              class: 'web-silk'
+            }));
+          }
+        }
+      }
+
+      // 3. Radial spokes from center avatar outer ring -> Ring 1 -> Ring 2
+      SITE_CONFIG.branches.forEach((branch) => {
+        const bp = layoutData.branchPos.get(branch.id);
+        if (!bp) return;
+
+        const dirX = bp.x - CENTER_X;
+        const dirY = bp.y - CENTER_Y;
+        const len = Math.hypot(dirX, dirY) || 1;
+        const startX = CENTER_X + (dirX / len) * HUB_RADIUS;
+        const startY = CENTER_Y + (dirY / len) * HUB_RADIUS;
+
+        // Subtle perpendicular curve offset for organic feel
+        const mx = (startX + bp.x) / 2;
+        const my = (startY + bp.y) / 2;
+        const perpX = -dirY / len;
+        const perpY = dirX / len;
+        const cpx = mx + perpX * 14;
+        const cpy = my + perpY * 14;
+
+        webSvg.appendChild(makeEl('path', {
+          d: `M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${cpx.toFixed(1)} ${cpy.toFixed(1)} ${bp.x.toFixed(1)} ${bp.y.toFixed(1)}`,
+          class: 'web-spoke',
+          'data-branch-id': branch.id
+        }));
+
+        // Anchor dot at avatar ring
+        webSvg.appendChild(makeEl('circle', {
+          cx: startX.toFixed(1),
+          cy: startY.toFixed(1),
+          r: 4,
+          class: 'web-anchor-dot',
+          'data-branch-id': branch.id
+        }));
+
+        // Spokes from Ring 1 branch to each visible Ring 2 leaf
+        if (expandedMap.get(branch.id)) {
+          branch.leaves.forEach((_, idx) => {
+            const lp = layoutData.leafPos.get(`${branch.id}:${idx}`);
+            if (!lp) return;
+            const lmx = (bp.x + lp.x) / 2;
+            const lmy = (bp.y + lp.y) / 2;
+            const ldx = lp.x - bp.x;
+            const ldy = lp.y - bp.y;
+            const llen = Math.hypot(ldx, ldy) || 1;
+            const lcx = lmx + (-ldy / llen) * 10;
+            const lcy = lmy + (ldx / llen) * 10;
+
+            webSvg.appendChild(makeEl('path', {
+              d: `M ${bp.x.toFixed(1)} ${bp.y.toFixed(1)} Q ${lcx.toFixed(1)} ${lcy.toFixed(1)} ${lp.x.toFixed(1)} ${lp.y.toFixed(1)}`,
+              class: 'web-spoke web-spoke-leaf',
+              'data-branch-id': branch.id
+            }));
+          });
+        }
+      });
+
+      if (hoveredBranchId) {
+        setHighlight(hoveredBranchId);
+      }
+    }
+
+    /* =====================================================================
+       8. Pan, Zoom, Pinch & Auto Fit-to-View Camera
+       ===================================================================== */
+    function applyCamera() {
+      webStage.style.transform = `translate(${camX.toFixed(2)}px, ${camY.toFixed(2)}px) scale(${camZoom.toFixed(4)})`;
+      document.getElementById('zoom-fit-btn').textContent = `${Math.round(camZoom * 100)}%`;
+    }
+
+    function fitToView() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const topSafe = 74;
+      const bottomSafe = 74;
+      const sideSafe = 32;
+
+      let minX = CENTER_X - 140;
+      let maxX = CENTER_X + 140;
+      let minY = CENTER_Y - 140;
+      let maxY = CENTER_Y + 140;
+
+      layoutData.branchPos.forEach((p) => {
+        minX = Math.min(minX, p.x - p.w / 2);
+        maxX = Math.max(maxX, p.x + p.w / 2);
+        minY = Math.min(minY, p.y - p.h / 2);
+        maxY = Math.max(maxY, p.y + p.h / 2);
+      });
+      layoutData.leafPos.forEach((p) => {
+        if (!p.visible) return;
+        minX = Math.min(minX, p.x - p.w / 2);
+        maxX = Math.max(maxX, p.x + p.w / 2);
+        minY = Math.min(minY, p.y - p.h / 2);
+        maxY = Math.max(maxY, p.y + p.h / 2);
+      });
+
+      const contentW = Math.max(300, maxX - minX);
+      const contentH = Math.max(300, maxY - minY);
+      const availW = Math.max(200, vw - sideSafe * 2);
+      const availH = Math.max(200, vh - topSafe - bottomSafe);
+
+      camZoom = Math.min(1.08, Math.max(0.28, Math.min(availW / contentW, availH / contentH)));
+      const contentCX = (minX + maxX) / 2;
+      const contentCY = (minY + maxY) / 2;
+      const viewCX = vw / 2;
+      const viewCY = topSafe + availH / 2;
+
+      camX = viewCX - contentCX * camZoom;
+      camY = viewCY - contentCY * camZoom;
+      applyCamera();
+    }
+
+    function zoomAtPoint(nextZoom, screenX, screenY) {
+      const clamped = Math.min(1.8, Math.max(0.26, nextZoom));
+      const worldX = (screenX - camX) / camZoom;
+      const worldY = (screenY - camY) / camZoom;
+      camZoom = clamped;
+      camX = screenX - worldX * camZoom;
+      camY = screenY - worldY * camZoom;
+      applyCamera();
+    }
+
+    // Pointer drag pan + mouse wheel zoom
+    let activePointers = new Map();
+    let panStart = null;
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+
+    webViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a, .branch-card, .leaf-card, .center-hub')) return;
+      webViewport.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1) {
+        panStart = { x: e.clientX - camX, y: e.clientY - camY };
+        webViewport.classList.add('is-panning');
+      } else if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        pinchStartZoom = camZoom;
+      }
+    });
+
+    webViewport.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1 && panStart) {
+        camX = e.clientX - panStart.x;
+        camY = e.clientY - panStart.y;
+        applyCamera();
+      } else if (activePointers.size === 2 && pinchStartDist > 0) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const mx = (pts[0].x + pts[1].x) / 2;
+        const my = (pts[0].y + pts[1].y) / 2;
+        zoomAtPoint(pinchStartZoom * (dist / pinchStartDist), mx, my);
+      }
+    });
+
+    const endPointer = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 0) {
+        panStart = null;
+        pinchStartDist = 0;
+        webViewport.classList.remove('is-panning');
+      }
+    };
+    webViewport.addEventListener('pointerup', endPointer);
+    webViewport.addEventListener('pointercancel', endPointer);
+
+    webViewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.1 : 0.91;
+      zoomAtPoint(camZoom * factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    /* =====================================================================
+       9. Accessible MD3 Modal Dialog
+       ===================================================================== */
+    const dialogBackdrop = document.getElementById('detail-dialog');
+    const dialogCloseBtn = document.getElementById('dialog-close-btn');
+    const dialogPrimaryLink = document.getElementById('dialog-primary-link');
+
+    function openDetailDialog(data, triggerEl) {
+      lastDialogTrigger = triggerEl || document.activeElement;
+      document.getElementById('dialog-icon').textContent = data.icon || 'info';
+      document.getElementById('dialog-kicker').textContent = data.kicker || '';
+      document.getElementById('dialog-title').textContent = data.title || '';
+      document.getElementById('dialog-body').textContent = data.body || '';
+      dialogCloseBtn.textContent = tUI().close;
+
+      const linksWrap = document.getElementById('dialog-links');
+      linksWrap.textContent = '';
+      (data.links || []).forEach((item) => {
+        const safe = sanitizeUrl(item.href);
+        if (!safe) return;
+        const chip = el('a', 'dialog-link-chip md-state', item.label);
+        chip.href = safe;
+        if (isExternalUrl(safe)) {
+          chip.target = '_blank';
+          chip.rel = 'noopener noreferrer';
+          chip.appendChild(iconEl('north_east'));
+          chip.querySelector('.material-symbols-outlined').style.fontSize = '14px';
+        }
+        linksWrap.appendChild(chip);
+      });
+
+      const safePrimary = sanitizeUrl(data.primaryUrl);
+      if (safePrimary) {
+        dialogPrimaryLink.href = safePrimary;
+        document.getElementById('dialog-primary-link-label').textContent = tUI().openLink;
+        dialogPrimaryLink.style.display = 'inline-flex';
+      } else {
+        dialogPrimaryLink.style.display = 'none';
+      }
+
+      dialogBackdrop.classList.add('open');
+      dialogCloseBtn.focus();
+    }
+
+    function openProfileDialog(triggerEl) {
+      openDetailDialog({
+        kicker: tUI().profileKicker,
+        title: SITE_CONFIG.profile.name,
+        body: tField(SITE_CONFIG.profile.bio),
+        icon: 'person',
+        primaryUrl: 'https://github.com/KSSJW',
+        links: SITE_CONFIG.profile.quickLinks || []
+      }, triggerEl);
+    }
+
+    function closeDialog() {
+      dialogBackdrop.classList.remove('open');
+      if (lastDialogTrigger && typeof lastDialogTrigger.focus === 'function') {
+        lastDialogTrigger.focus();
+      }
+    }
+
+    dialogCloseBtn.addEventListener('click', closeDialog);
+    dialogBackdrop.addEventListener('click', (e) => {
+      if (e.target === dialogBackdrop) closeDialog();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dialogBackdrop.classList.contains('open')) {
+        closeDialog();
+      }
+    });
+
+    /* =====================================================================
+       10. Responsive List View & HUD Rendering
+       ===================================================================== */
+    function renderListView() {
+      listViewEl.textContent = '';
+
+      const hero = el('div', 'list-hero');
+      hero.appendChild(buildAvatarButton(''));
+      hero.appendChild(el('h1', 'hub-name', SITE_CONFIG.profile.name)).style.marginTop = '14px';
+      hero.appendChild(el('p', 'hub-role', tField(SITE_CONFIG.profile.role)));
+      hero.appendChild(el('p', 'list-hero-bio', tField(SITE_CONFIG.profile.bio)));
+      listViewEl.appendChild(hero);
+
+      const grid = el('div', 'list-grid');
+      SITE_CONFIG.branches.forEach((branch) => {
+        const card = el('article', 'list-section-card');
+        const head = el('div', 'list-section-head');
+        const badge = el('span', 'branch-icon-badge');
+        badge.appendChild(iconEl(branch.icon));
+
+        const text = el('div', 'branch-text');
+        text.appendChild(el('h2', 'branch-title', tField(branch.title)));
+        text.appendChild(el('p', 'branch-desc', tField(branch.description)));
+
+        head.appendChild(badge);
+        head.appendChild(text);
+        card.appendChild(head);
+
+        const stack = el('div', 'list-leaf-stack');
+        branch.leaves.forEach((leaf) => {
+          stack.appendChild(createLeafCard(branch, leaf));
+        });
+        card.appendChild(stack);
+        grid.appendChild(card);
+      });
+      listViewEl.appendChild(grid);
+    }
+
+    function renderTopHUD() {
+      const ui = tUI();
+      document.getElementById('brand-monogram').textContent = SITE_CONFIG.profile.monogram;
+      document.getElementById('brand-name').textContent = SITE_CONFIG.profile.name;
+      document.getElementById('brand-pill').setAttribute('aria-label', ui.recenter);
+      document.getElementById('top-controls').setAttribute('aria-label', ui.toolbarAria);
+      document.getElementById('canvas-toolbar').setAttribute('aria-label', ui.canvasToolbarAria);
+
+      // View toggle: Web vs List
+      const viewWrap = document.getElementById('view-switcher');
+      viewWrap.textContent = '';
+      [
+        { id: 'web', icon: 'hub', label: ui.viewWeb },
+        { id: 'list', icon: 'grid_view', label: ui.viewList }
+      ].forEach((item) => {
+        const btn = el('button', `hud-btn md-state${viewMode === item.id ? ' active' : ''}`);
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(viewMode === item.id));
+        btn.appendChild(iconEl(item.icon));
+        btn.appendChild(el('span', 'hud-btn-label', item.label));
+        btn.addEventListener('click', () => {
+          viewMode = item.id;
+          applyViewMode();
+        });
+        viewWrap.appendChild(btn);
+      });
+
+      // Language segmented switcher
+      const langWrap = document.getElementById('lang-switcher');
+      langWrap.textContent = '';
+      Object.keys(SITE_CONFIG.i18n).forEach((code) => {
+        const btn = el('button', `hud-btn md-state${code === currentLang ? ' active' : ''}`, SITE_CONFIG.i18n[code].label);
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(code === currentLang));
+        btn.addEventListener('click', () => {
+          currentLang = code;
+          try {
+            localStorage.setItem(STORAGE_KEYS.lang, code);
+          } catch (err) {
+            // Ignore storage errors
+          }
+          document.documentElement.lang = code;
+          document.title = tUI().pageTitle;
+          renderAll(true);
+        });
+        langWrap.appendChild(btn);
+      });
+
+      // 3-state MD3 theme segmented switcher: Auto / Light / Dark
+      const themeWrap = document.getElementById('theme-switcher');
+      themeWrap.textContent = '';
+      [
+        { id: 'system', icon: 'brightness_auto', label: ui.themeSystem },
+        { id: 'light', icon: 'light_mode', label: ui.themeLight },
+        { id: 'dark', icon: 'dark_mode', label: ui.themeDark }
+      ].forEach((item) => {
+        const btn = el('button', `hud-btn hud-btn-icon md-state${themeMode === item.id ? ' active' : ''}`);
+        btn.type = 'button';
+        btn.title = item.label;
+        btn.setAttribute('aria-label', item.label);
+        btn.setAttribute('aria-pressed', String(themeMode === item.id));
+        btn.appendChild(iconEl(item.icon));
+        btn.addEventListener('click', () => applyTheme(item.id));
+        themeWrap.appendChild(btn);
+      });
+
+      // Bottom canvas toolbar tooltips & states
+      document.getElementById('zoom-out-btn').setAttribute('aria-label', ui.zoomOut);
+      document.getElementById('zoom-in-btn').setAttribute('aria-label', ui.zoomIn);
+      document.getElementById('zoom-fit-btn').setAttribute('aria-label', ui.fitView);
+      document.getElementById('zoom-fit-btn').title = ui.fitView;
+      document.getElementById('recenter-btn').setAttribute('aria-label', ui.recenter);
+      document.getElementById('recenter-btn').title = ui.recenter;
+
+      const geoBtn = document.getElementById('geometry-toggle-btn');
+      geoBtn.textContent = '';
+      geoBtn.appendChild(iconEl(geometryMode === 'ellipse' ? 'circle' : 'vignette'));
+      const geoLabel = geometryMode === 'ellipse' ? ui.toggleGeoCircle : ui.toggleGeoEllipse;
+      geoBtn.title = geoLabel;
+      geoBtn.setAttribute('aria-label', geoLabel);
+
+      const silkBtn = document.getElementById('silk-toggle-btn');
+      silkBtn.textContent = '';
+      silkBtn.classList.toggle('active', showSilk);
+      silkBtn.appendChild(iconEl(showSilk ? 'blur_on' : 'blur_off'));
+      const silkLabel = showSilk ? ui.toggleSilkOn : ui.toggleSilkOff;
+      silkBtn.title = silkLabel;
+      silkBtn.setAttribute('aria-label', silkLabel);
+
+      const allExpanded = SITE_CONFIG.branches.every((b) => expandedMap.get(b.id));
+      const expandBtn = document.getElementById('expand-toggle-btn');
+      expandBtn.textContent = '';
+      expandBtn.appendChild(iconEl(allExpanded ? 'unfold_less' : 'unfold_more'));
+      const expLabel = allExpanded ? ui.collapseAll : ui.expandAll;
+      expandBtn.title = expLabel;
+      expandBtn.setAttribute('aria-label', expLabel);
+    }
+
+    function applyViewMode() {
+      const isWeb = viewMode === 'web';
+      document.body.classList.toggle('list-mode', !isWeb);
+      webViewport.classList.toggle('is-hidden', !isWeb);
+      listViewEl.classList.toggle('is-active', !isWeb);
+      document.getElementById('hud-bottom').classList.toggle('is-hidden', !isWeb);
+      renderTopHUD();
+      if (isWeb) {
+        computeAndApplyWebLayout();
+        fitToView();
+      }
+    }
+
+    function renderAll(refit) {
+      renderTopHUD();
+      renderWebNodes();
+      renderListView();
+      requestAnimationFrame(() => {
+        computeAndApplyWebLayout();
+        if (refit) {
+          fitToView();
+        } else {
+          applyCamera();
+        }
+      });
+    }
+
+    /* =====================================================================
+       11. Toolbar Actions, Resize Handling & Initialization
+       ===================================================================== */
+    document.getElementById('brand-pill').addEventListener('click', () => {
+      if (viewMode === 'web') {
+        fitToView();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('zoom-in-btn').addEventListener('click', () => {
+      zoomAtPoint(camZoom * 1.15, window.innerWidth / 2, window.innerHeight / 2);
+    });
+    document.getElementById('zoom-out-btn').addEventListener('click', () => {
+      zoomAtPoint(camZoom * 0.87, window.innerWidth / 2, window.innerHeight / 2);
+    });
+    document.getElementById('zoom-fit-btn').addEventListener('click', fitToView);
+    document.getElementById('recenter-btn').addEventListener('click', fitToView);
+
+    document.getElementById('geometry-toggle-btn').addEventListener('click', () => {
+      geometryMode = geometryMode === 'ellipse' ? 'circle' : 'ellipse';
+      try {
+        localStorage.setItem(STORAGE_KEYS.geometry, geometryMode);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      renderTopHUD();
+      computeAndApplyWebLayout();
+      fitToView();
+    });
+
+    document.getElementById('silk-toggle-btn').addEventListener('click', () => {
+      showSilk = !showSilk;
+      try {
+        localStorage.setItem(STORAGE_KEYS.silk, String(showSilk));
+      } catch (err) {
+        // Ignore storage errors
+      }
+      renderTopHUD();
+      drawSpiderWebSVG();
+    });
+
+    document.getElementById('expand-toggle-btn').addEventListener('click', () => {
+      const allExpanded = SITE_CONFIG.branches.every((b) => expandedMap.get(b.id));
+      SITE_CONFIG.branches.forEach((b) => expandedMap.set(b.id, !allExpanded));
+      renderAll(true);
+    });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (viewMode === 'web') {
+          computeAndApplyWebLayout();
+          fitToView();
+        }
+      }, 120);
+    });
+
+    // Boot application
+    loadPreferences();
+    document.documentElement.lang = currentLang;
+    document.title = tUI().pageTitle;
+    applyTheme(themeMode);
+    renderAll(true);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        computeAndApplyWebLayout();
+        fitToView();
+      });
+    }
   </script>
 </body>
 </html>
